@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tabak+Vape27 — табак и аксессуары</title>
+  <meta name="description" content="Tabak+Vape27 – табак и аксессуары для истинных ценителей качества." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --bg-2:#121212;
+      --text:#e8e8e8;
+      --muted:#b8b8b8;
+      --burgundy:#7a1e2e;
+      --gold:#d4af37;
+      --card:#171717;
+      --stroke:#262626;
+      --radius:16px;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1200px,94%);margin:0 auto}
+
+    header{position:sticky;top:0;z-index:50;background:#0b0b0b;border-bottom:1px solid var(--stroke)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:12px;font-weight:700}
+    .logo-mark{width:36px;height:36px; object-fit: contain;}
+    .logo span{font-family:"Playfair Display",serif;font-size:20px}
+    .menu{display:flex;gap:22px}
+    .menu a{padding:8px 12px;border-radius:999px;transition:.2s}
+    .menu a:hover{color:var(--gold)}
+    .cta{display:flex;gap:10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--stroke);background:#141414;cursor:pointer;transition:.25s;font-weight:600}
+    .btn.gold{background:linear-gradient(135deg,var(--gold),#b88d19);color:#151515;border:0}
+    .btn.small{padding:8px 12px}
+
+    section{padding:56px 0}
+    .section-title{font-size:28px;font-weight:700}
+    .section-sub{color:var(--muted)}
+
+    .cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+    .chip{padding:10px 14px;border:1px solid var(--stroke);border-radius:999px;background:#111;cursor:pointer;transition:.2s;color: var(--text)}
+    .chip.active,.chip:hover{border-color:var(--gold);color:var(--gold)}
+
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .card{grid-column:span 6;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+    .card-body{padding:14px}
+    .card-title{font-weight:600;font-size:16px;margin:2px 0 6px}
+    .meta{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:10px}
+    .price{color:var(--gold);font-weight:700}
+    .actions{display:flex;gap:10px}
+
+    @media (min-width:860px){.card{grid-column:span 4}}
+
+    .pager{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px}
+  
+    /* ===== Contacts & Footer (минимальные стили) ===== */
+    .contacts{display:grid;grid-template-columns:1fr;gap:16px}
+    @media (min-width:860px){.contacts{grid-template-columns:1.2fr .8fr}}
+    .map{border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;min-height:260px;background:#161616;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+    .contact-card{border:1px solid var(--stroke);border-radius:var(--radius);padding:18px;background:var(--card)}
+    .row{display:flex;align-items:center;gap:10px;margin:8px 0}
+    footer{border-top:1px solid var(--stroke);padding:24px 0;color:var(--muted)}
+  
+    /* ===== Hero (приветственный баннер) ===== */
+    .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(212,175,55,.06),transparent 50%)}
+    .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:54px 0 36px}
+    .title{font-family:"Playfair Display",serif;font-size:42px;line-height:1.1;margin:16px 0}
+    .title b{color:var(--gold)}
+    .subtitle{color:#d0d0d0;max-width:58ch;line-height:1.6}
+    .hero-cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+    .hero-art{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#1b1b1b, var(--bg-2));border:1px solid var(--stroke);box-shadow:var(--shadow)}
+    .hero-art img{width:100%;height:100%;object-fit:cover;display:block}
+    @media (min-width:860px){ .title{font-size:56px} }
+
+    /* ===== Modal (Подробнее) ===== */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);z-index:100}
+    .modal.show{display:flex}
+    .modal-card{width:min(720px,94%);background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);box-shadow:var(--shadow);max-height:80vh;overflow:auto}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--stroke)}
+    .modal-body{padding:16px}
+    .modal-close{background:transparent;border:0;color:var(--text);font-size:22px;cursor:pointer}
+    .modal-body ul{margin:0;padding-left:18px}
+    .modal-body li{margin:4px 0}
+
+    .actions .btn:first-child {
+    color: #f5f5f5;      
+    }
+    .actions .btn:first-child:hover,
+    .actions .btn:first-child:focus {
+    color: #ffffff; 
+    }
+
+    /* === Жёсткая мобильная адаптация (включится наверняка) === */
+    html, body { overflow-x: hidden; }
+
+    @media screen and (max-width: 1000px) {
+    /* Шапка */
+    .nav{flex-wrap:wrap;gap:10px}
+    .menu{width:100%;order:3;justify-content:center;gap:14px}
+    .cta{order:2}
+
+    /* HERO: вместо 2 колонок — одна */
+    .hero .wrap{grid-template-columns:1fr !important; gap:20px; padding:28px 0 20px}
+    .title{font-size:32px; line-height:1.2}
+    .subtitle{font-size:15px}
+
+    /* Сетка ассортимента */
+    .grid{grid-template-columns:repeat(12,minmax(0,1fr)) !important;}
+    .card{grid-column:span 12 !important;}
+
+    /* Чипсы категорий — горизонтальный скролл */
+    .cat-tabs{overflow-x:auto;white-space:nowrap;padding-bottom:6px}
+    .chip{display:inline-block}
+
+    /* Контакты */
+    .contacts{grid-template-columns:1fr !important}
+    .map{min-height:240px}
+    .map iframe{width:100% !important;height:100% !important;display:block}
+    }
+
+    /* Для очень узких экранов */
+    @media (max-width: 360px){
+    .title{font-size:26px}
+    }
+
+    /* ===== mobile-fix: начинать вставку здесь ===== */
+    html{ -webkit-text-size-adjust:100%; }
+    body{ overflow-x:hidden; }
+    h1,h2,h3,p,button,a{ word-break:break-word; hyphens:auto; }
+    .container{ width:100%; padding:0 16px; }
+
+    header .nav{ padding:10px 0; gap:12px; }
+    .logo span{ font-size:18px; }
+
+    @media (max-width:900px){
+      .menu{ gap:14px; }
+      .btn{ padding:10px 14px; font-size:14px; }
+      .section-title{ font-size:24px; }
+      .chip{ padding:8px 12px; font-size:14px; }
+    }
+
+    @media (max-width:600px){
+      .hero .wrap{
+        grid-template-columns:1fr;
+        gap:20px;
+        padding:28px 0 12px;
+      }
+      .title{ font-size:32px; line-height:1.15; margin:10px 0 14px; }
+      .subtitle{ font-size:15px; }
+
+      .hero-cta{ gap:10px; }
+      .hero-cta .btn{ flex:1; justify-content:center; }
+
+      .grid{ gap:12px; }
+      .card{ grid-column:1 / -1; border-radius:14px; }
+      .card-body{ padding:12px; }
+      .meta{ font-size:13px; }
+      .price{ font-size:16px; }
+
+      .pager{ gap:8px; }
+      .map iframe{ height:260px; }
+    }
+
+    @media (max-width:380px){
+      .title{ font-size:28px; }
+      .menu a{ font-size:14px; }
+    }
+    /* ---------- HERO: доработка адаптива ---------- */
+
+    /* Чуть уменьшим заголовок/отступы на планшете */
+    @media (max-width: 900px){
+      .hero .wrap{ gap:28px; padding:44px 0 28px; }
+      .title{ font-size:42px; }
+    }
+
+    /* Телефоны: одна колонка, картинка отдельным блоком с фикс. высотой */
+    @media (max-width: 640px){
+      .hero .wrap{
+        grid-template-columns: 1fr;           /* из 2-х колонок -> одна */
+        gap: 18px;
+        padding: 28px 0 16px;
+      }
+      .title{
+        font-size: 30px;                       /* было крупно, всё ехало */
+        line-height: 1.15;
+        margin: 6px 0 8px;
+        letter-spacing: .2px;
+      }
+      .subtitle{
+        font-size: 15.5px;
+        line-height: 1.55;
+        color: #d6d6d6;
+      }
+      .hero-cta{ gap: 10px; }
+
+      /* сама «картинка» hero — как широкая плашка */
+      .hero-art{
+        order: 2;                              /* под текстом */
+        height: 230px;                         /* видно, но не громоздко */
+        border-radius: 18px;
+      }
+      .hero-art img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;                     /* кадрирование по блоку */
+        object-position: center;               /* центр кадра */
+        display: block;
+      }
+
+      /* кнопки на мобилке: аккуратней и можно встать в одну строку */
+      .btn{ padding: 10px 14px; font-size: 15px; }
+      .hero-cta .btn{ flex: 1 1 160px; }       /* тянутся равномерно */
+    }
+
+    /* Очень узкие экраны (iPhone SE и т.п.) */
+    @media (max-width: 380px){
+      .title{ font-size: 26px; }
+      .subtitle{ font-size: 15px; }
+      .hero-art{ height: 200px; }
+    }
+    .thumb{
+      aspect-ratio: 4/3;
+      background:#12141a;
+      display:block;
+      overflow:hidden;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    /* Выбор вкуса: чипсы */
+    .flavors{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+    .flavors input{display:none}
+    .flavors label{
+      padding:8px 12px;border:1px solid var(--stroke);
+      border-radius:999px;cursor:pointer
+    }
+    .flavors input:checked+label{border-color:var(--gold);color:var(--gold)}
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#top">
+      <img src="https://i.postimg.cc/sDYThJMF/IMG-4161.jpg" alt="Tabak+Vape27" class="logo-mark">
+      <span>Tabak+Vape27</span>
+    </a>
+    <nav class="menu">
+      <a href="#catalog">Ассортимент</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="cta">
+      <a class="btn small" href="#catalog">Каталог</a>
+      <a class="btn gold small" href="#contacts">Связаться</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="container wrap">
+    <div>
+      <h1 class="title">Tabak+Vape27 — <b>табак</b> и аксессуары для истинных ценителей качества</h1>
+      <p class="subtitle">Электронные сигареты, устройства и картриджи, табак для кальяна, жидкости и аксессуары. Быстрая консультация и помощь с подбором.</p>
+      <div class="hero-cta">
+        <a class="btn gold" href="#catalog">Перейти к ассортименту</a>
+        <a class="btn" href="#contacts">Связаться</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img alt="Арт с табаком и вейпами" src="https://i.postimg.cc/sDYThJMF/IMG-4161.jpg" />
+    </div>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="container">
+    <h2 class="section-title">Ассортимент</h2>
+    <div class="cat-tabs">
+      <button class="chip active" data-filter="all">Все</button>
+      <button class="chip" data-filter="Электронные сигареты">Электронные сигареты</button>
+      <button class="chip" data-filter="Устройства и картриджи">Устройства и картриджи</button>
+      <button class="chip" data-filter="Картриджи в ассортименте">Картриджи в ассортименте</button>
+      <button class="chip" data-filter="Табак жевательный">Табак жевательный</button>
+      <button class="chip" data-filter="Табак и всё для кальяна">Табак и всё для кальяна</button>
+      <button class="chip" data-filter="Жидкости">Жидкости</button>
+    </div>
+    <div class="grid" id="cards"></div>
+    <div class="pager">
+      <button class="btn small" id="prevPage">← Назад</button>
+      <span id="pageInfo" class="section-sub"></span>
+      <button class="btn small gold" id="nextPage">Вперёд →</button>
+    </div>
+  </div>
+</section>
+<!-- ===== Contacts ===== -->
+<section id="contacts">
+  <div class="container">
+    <h2 class="section-title">Контакты</h2>
+    <p class="section-sub">Задайте вопрос или оформите заказ.</p>
+    <div class="contacts">
+      <div class="map">
+        <iframe src="https://yandex.ru/map-widget/v1/?ll=37.581388%2C55.685676&mode=poi&poi%5Bpoint%5D=37.581442%2C55.685593&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D169680157678&z=21"
+            width="100%" height="360" frameborder="0" allowfullscreen="true"></iframe>
+      </div>
+      <div class="contact-card">
+        <div class="row"><strong>Телефон:</strong> <a href="tel:+79915985508">+7 (991) 598-55-08</a></div>
+        <div class="row"><strong>WhatsApp:</strong> <a href="https://wa.me/79915985508" target="_blank" rel="noopener">Написать</a></div>
+        <div class="row"><strong>Telegram:</strong> <a href="https://t.me/TabacDY" target="_blank" rel="noopener">@TabacDY</a></div>
+        <div class="row"><strong>Telegram Bot:</strong> <a href="https://t.me/Tabak_Vape27_bot" target="_blank" rel="noopener">@Bot</a></div>
+        <div class="row"><strong>Адрес:</strong> г. Москва, ул. Дмитрия Ульянова, 27</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container">
+    © <span id="year"></span> Tabak+Vape27. Все права защищены.
+  </div>
+</footer>
+
+<!-- ===== Modal: Подробнее ===== -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <strong id="mTitle"></strong>
+      <button class="modal-close" id="mClose">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="mCategory" class="section-sub" style="margin-bottom:8px;"></div>
+      <div id="mPrice" class="price" style="margin-bottom:12px;"></div>
+      <div id="mFlavors"></div>
+    </div>
+  </div>
+</div>
+
+<!-- КНОПКА КОРЗИНЫ -->
+<button id="floating-cart-btn" class="btn gold" onclick="openCart()" style="display: none; position: fixed; bottom: 20px; right: 20px; z-index: 999;">
+  🛒 Корзина (<span id="cart-count">0</span>)
+</button>
+
+<!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ -->
+<style>
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.7);
+}
+
+.modal-card {
+  background: #121212;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  color: #fff;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.modal-body {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.modal-body input,
+.modal-body textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+</style>
+
+<!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ -->
+<div class="modal" id="cart-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <strong>Ваш заказ</strong>
+      <button class="modal-close" onclick="closeCart()">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="cart-items"></div>
+      <input type="tel" id="client-phone" placeholder="Телефон">
+      <textarea id="client-comment" placeholder="Комментарий" rows="4"></textarea>
+      <button class="btn gold" onclick="submitOrder()">Подтвердить заказ</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+let cart = [];
+
+document.addEventListener("DOMContentLoaded", () => {
+  const cardsContainer = document.getElementById("cards");
+
+  cardsContainer.addEventListener("click", function (e) {
+  const buyBtn = e.target.closest(".btn.gold");
+  if (!buyBtn) return;
+
+  const card  = buyBtn.closest(".card");
+  const title = card.querySelector(".card-title")?.textContent.trim();
+  const price = card.querySelector(".price")?.textContent.trim() || '—';
+
+  // Если у товара есть вкусы — сначала модалка выбора,
+  // добавление в корзину произойдёт внутри showProductModal()
+  if (parseFlavorsByName(title).length > 0) {
+    e.preventDefault();
+    e.stopPropagation();
+    showProductModal(title, price);
+    return;
+  }
+
+  // Вкусов нет — добавляем сразу
+  cart.push({ title, price, flavor: '' });
+  updateCart();
+});
+
+});
+
+
+function updateCart() {
+  document.getElementById("floating-cart-btn").style.display = "block";
+  document.getElementById("cart-count").textContent = cart.length;
+}
+
+function openCart() {
+  const cartList = document.getElementById("cart-items");
+  cartList.innerHTML = cart.map((item, index) =>
+  `<p>
+     ${item.title} — ${item.price}${item.flavor ? ` — <i>${item.flavor}</i>` : ``}
+     <button onclick="removeFromCart(${index})" style="margin-left:10px; color: red; background: none; border: none; cursor: pointer;">🗑️</button>
+   </p>`
+  ).join('');
+  document.getElementById("cart-modal").style.display = "block";
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);        
+  updateCart();                  
+  openCart();                   
+}
+
+function closeCart() {
+  document.getElementById("cart-modal").style.display = "none";
+}
+
+function submitOrder() {
+  const phone = document.getElementById("client-phone").value;
+  const comment = document.getElementById("client-comment").value;
+
+  const message =
+  '🛒 Заказ:\n' +
+  cart.map((i, idx) =>
+    `${idx+1}. ${i.title}${i.flavor ? ' — ' + i.flavor : ''} — ${i.price}`
+  ).join('\n') +
+  `\n📱 Телефон: ${phone}\n📝 Комментарий: ${comment}`;
+
+
+  fetch("https://api.telegram.org/bot8301904382:AAFrdFghSLr5FuAus2MN5vnhzr2Totjfgkc/sendMessage", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: 7738544241,
+      text: message
+    })
+  }).then(() => {
+    alert("Спасибо, Ваш заказ принят, с вами свяжутся в ближайшее время");
+    cart = [];
+    updateCartAfterSubmit();
+    closeCart();
+  });
+}
+
+function updateCartAfterSubmit() {
+  document.getElementById("cart-count").textContent = 0;
+  document.getElementById("floating-cart-btn").style.display = "none";
+}
+</script>
+
+
+<script>
+window.DESCRIPTIONS = {
+    "Lost Mary 10": "Цена: 1399 ₽\nВкусы: Яблоко гуава; Горная мята; Мята; Матча мята со льдом; Голубика малина; Клубника банан; Апельсин ананас банан манго; Малина гранат; Смешанные сливы; Клубника вишня лимон; Ледяной арбуз; Розовый виноград; Вишня кола; Жасмин малина; Ежевика груша; Вишневый сад; Байя бласт.",
+    "Lost Mary 12": "Цена: 1449 ₽\nВкусы: Виноград лимон лёд; Ананас кокос лёд; Вишня лайм лёд; Ледяной арбуз; Черника малина лимонад; Двойное яблоко лёд.",
+    "Lost Mary 16": "Цена: 1599 ₽\nВкусы: Грейпфрут маракуйя; Лимон лайм грейпфрут; Клубника банан; Горная мята; Персик манго арбуз; Чай ягодный микс; Перечная мята; Кислое яблоко; Киви маракуйя гуава; Виноград клюква.",
+    "Lost Mary 20 Pro": "Цена: 1849 ₽\nВкусы: Кислый ананас лёд; Арбуз вишня; Кислая ежевика черника; Лимон лайм; Ледяной чай; Белый персик Байа всплеск; Двойное яблоко; Зелёное яблоко Байа всплеск; Черная вишня Байа всплеск; Ледяной арбуз; Ледяной виноград.",
+    "Lost Mary Mixer": "Цена: 1949 ₽\nВкусы: Черника малина роза; Вишневые леденцы; Апельсин клубника; Грейпфрут лимон лайм; Ледяной арбуз; Клубника питайя; Яблоко виноград; Черника малина лёд; Зелёный чай лимон лайм; Яблочные леденцы.",
+    "Lost Mary 30 MO": "Цена: 2399 ₽\nВкусы: Кислая клубника питайя; Грушевый лимонад; Черника малина лёд; Гранат всплеск; Яблоко гуава; Вишня; Кислый лимон грейпфрут; Кислый ананас лёд; Киви маракуйя гуава; Кислый виноград лёд.",
+    "Lost Mary 30 Puff ball": "Цена: 2399 ₽\nВкусы: Клубника вишня малина; Виноград клюква; Банан лёд; Персик зелёный виноград; Арбуз кислый персик.",
+    "Lost Mary 25 OS": "Цена: 2249 ₽\nВкусы: Грушевый лимонад; Яблоко персик виноград; Клубника арбуз; Вишня лимон.",
+    "Lost Mary 5": "Цена: 1199 ₽\nВкусы: Кислый взрыв; Клюквенная сода; Московский роман; Арбузный лёд; Черника малина вишня; Фруктовый сок.",
+    "Lost Mary 4": "Цена: 999 ₽\nВкусы: Мечта эльфа; Клубника манго; Клубника пина колада.",
+    "VOZOL 10000": "Цена: 1549 ₽\nВкусы: Арбузный лёд; Лимон мята; Мексиканское манго лёд; Фруктовые конфеты; Энергетик.",
+    "VOZOL 20000": "Цена: 1699 ₽\nВкусы: Арбуз со льдом; Арбузная жвачка; Бузина грейпфрут; Вишнёвая кола; Киви лайм алоэ; Кислое яблоко со льдом; Клубника манго; Клубника пина колада; Манго лёд; Персик манго арбуз; Персиковый лёд; Питахайя банан вишня; Черника кислая малина; Черника со льдом; Энергетик.",
+    "VOZOL 25000": "Цена: 1749 ₽\nВкусы: Апельсин ананас личи; Арбуз мята; Арбуз со льдом; Арбузная жвачка; Вишнёвая кола; Вишня со льдом; Голубика со льдом; Ежевика со льдом; Жвачка с голубикой; Клубника арбуз; Клубника манго; Клубника пина колада; Клубника питахайя банан; Лимон лайм; Малина арбуз; Манго со льдом; Мохито черничный; Персик манго арбуз; Персик со льдом; Питахайя банан вишня; Черничный шторм; Энергетик.",
+    "VOZOL 46000": "Цена: 1999 ₽\nВкусы: Маракуйя дыня арбуз; Арбуз малина; Арбуз со льдом; Арбузная жвачка; Виноград кислое яблоко; Виноград со льдом; Вишнёвая кола; Вишня лайм; Вишня лимон персик; Голубика со льдом; Двойное яблоко со льдом; Жвачка с дыней; Клубника малина вишня; Клубника арбуз; Клубника банан; Клубника виноград грейпфрут; Клубника киви; Клубника манго; Клубника со льдом; Клубничная жвачка; Лесные ягоды; Манго маракуйя; Манго персик; Микс ягоды; Мята; Персик со льдом; Персик манго арбуз; Персик ягоды; Черника кислая малина; Черника со льдом.",
+    "Hqd 10": "Цена: 1399 ₽\nВкусы: Мишки Гамми; Черника мята; Черная смородина; Кислые мармеладные червячки; Манго апельсин арбуз; Черника; Нектарин; Кислые яблочные леденцы; Кислый; Черника малина виноград; Кислая малиновая сладкая вата.",
+    "Hqd 12": "Цена: 1549 ₽\nВкусы: Кола лимон; Гранатовый сок смородина лимон; Дикая клюква; Холодный черный чай с лимоном; Ананас; Виноград малина; Клубника мята лимон; Грейпфрут красный сицилийский апельсин; Арбуз; Черная смородина; Виноград; Вишнёвая газировка; Кислые мармеладные червячки; Вишня лёд; Лаймовая газировка; Манго; Черника малина виноград.",
+    "Hqd 7 Titan": "Цена: 1549 ₽\nВкусы: Энергетик.",
+    "Inflave Flex": "Цена: 1649 ₽\nВкусы: Ананас дыня; Апероль; Арбуз вишня; Арбузные леденцы; Банановая жвачка; Голубой лимонад; Дюшес; Зелёное манго; Кислое драже; Кислое яблоко слива; Клубника грейпфрут; Кокосовое мороженое; Крыжовник; Лесная черника; Малиновая кола; Малиновое мороженое; Мохито маракуйя; Мятные лесные ягоды; Персиковый чай; Свежая мята; Чай зелёный виноград; Чистый; Шоколадное молоко; Яблоко энергетик; Ягодный морс.",
+    "OMEGA 10000": "Цена: 1599 ₽\nВкусы: Ананас белый чай; Арбузный шейк; Виноград алоэ; Вишневая кола; Гранатовый сок; Жасмин малина; Жвачка маракуйя; Киви лайм алоэ; Клубника драгонфрут; Клубничное чудо; Клюква мята; Коктейль Беллини; Лайм лемонграсс; Мармелэнд; Миндаль кленовый сироп; Розовая жвачка; Свежая смородина; Сливочное манго; Табак; Черная мята; Черничное мороженое; Шарлотка; Энергетик лесные ягоды.",
+    "ONYX STRONG 18000": "Цена: 1949 ₽\nВкусы: Ананас лемонграсс; Арбуз лайм; Банановая жвачка; Виноградный микс; Кислая смородина; Кислое драже; Кислое зелёное яблоко; Кислый тропический сок; Клубничный мохито; Лесная черника; Малина грейпфрут; Малина мята; Свежая мята; Сочная вишня; Чёрная мята.",
+    "Flonq Ultra 20000": "Цена: 2399 ₽\nВкусы: Арбуз; Банан; Ванильное мороженое; Виноград; Вишневая бомба; Вишневая кола; Голубика малина; Голубика мята; Зелёное яблоко; Киви клубника; Клубника арбуз; Клубника банан; Клубника манго; Лимон мята; Маракуйя; Матча; Мексиканское манго; Ментол; Мята; Персик; Прохладная мята; Табак; Цитрусовый мармелад; Чистый.",
+    "Plonq Alpha 600": "Цена: 799 ₽\nВкусы: Ананас; Банан; Виноград; Вишня; Голубая малина; Дыня; Клубника; Кофе; Лимонад; Манго; Маракуйя; Мята; Огурец; Персик; Зелёный чай; Табак.",
+    "Plonq Max 6000": "Цена: 1899 ₽\nВкусы: Алоэ виноград; Ананас кокос; Арбуз; Вишня персик лимон; Голубой лимонад; Гранат смородина лимон; Грейпфрут; Грейпфрут клубника; Клубника арбуз; Клубничное мороженое; Клюква виноград; Манго персик; Молочный шоколад; Розовый лимонад; Свежая мята; Сибирские ягоды; Сицилийский апельсин; Фруктовый мармелад; Чёрная смородина; Черника малина; Ягодный микс.",
+    "Plonq Max Pro 10000": "Цена: 2299 ₽\nВкусы: Ананас кокос; Ананас манго; Арбуз; Арбузная жвачка; Виноград; Вишня лимон; Голубика малина; Голубой лимонад; Гранатовый сок; Киви клубника; Киви лайм; Клубника; Клубника банан; Клубничное мороженое; Кола лимон; Малина мята; Манго; Минеральная вода; Персик; Прохладная мята; Хвоя; Цитрусовый мармелад; Ягодный энергетик.",
+    "Plonq Max S 8000": "Цена: 2199 ₽\nВкусы: Ананас лимон; Жасмин малина; Киви лайм; Кола; Зелёное яблоко; Малина хвоя; Черника лимон; Зелёный чай; Сладкая мята; Киви клубника; Клюквенный морс; Лимонный пирог; Слива с кислинкой.",
+    "Plonq Plus 1500": "Цена: 1299 ₽\nВкусы: Абрикос манго персик; Ананас; Арбуз вишня; Виноград; Вишня ежевика; Голубика; Ежевика; Зелёное яблоко; Киви клубника; Кислый лимон; Клубника гранат; Кокос малина; Манго; Мята; Персик; Розовый лимонад; Спелая дыня.",
+    "Plonq Plus Pro 4000": "Цена: 1399 ₽\nВкусы: Баббл гам; Банан кокос; Вишня арбуз; Голубика малина; Грейпфрутовый лимонад; Киви гранат; Кислая клубника; Кислый ананас; Кислый гранат; Клубника банан; Кола; Кофе; Лайм лемонграсс; Малина лайм; Малина мандарин; Сакура виноград; Свежая мята; Северная ягода; Тропический микс; Яблоко персик.",
+    "Plonq Ultra 12000": "Цена: 2349 ₽\nВкусы: Ананас; Апельсин грейпфрут; Арбуз; Ванильное мороженое; Виноград; Вишневая бомба; Вишневая кола; Голубика малина; Зелёное яблоко; Голубика мята; Киви клубника; Клубника арбуз; Клубника банан; Клубника манго; Лимон мята; Малина лайм; Маракуйя; Мексиканское манго; Минеральная вода; Мята; Персик; Прохладная мята; Смородина; Цитрусовый мармелад; Черника хвоя.",
+    "Plonq ROQY M 10000": "Цена: 1000 ₽\nВкусы:\n- Виноград\n- Вишня\n- Голубика малина\n- Гранат\n- Грейпфрут клубника\n- Кактусовый лимонад\n- Кислое яблоко\n- Клубника арбуз\n- Кола\n- Малина жасмин\n- Манго\n- Мохито\n- Мята\n- Облепиховый чай\n- Персик\n- Цитрусовый микс\n- Черная смородина\n- Чистый\n- Юдзу",
+    "X Link Device": "Цена: 1699 ₽\nВкусы: Жасмин малина, Киви маракуйя гуава, Персик манго арбуз, Перечная мята, Гранат виноград, Кислое яблоко виноград, Кислый вишнёвый лёд, Клубника питая, Арбуз.",
+    "X Link Картридж": "Цена: 999 ₽\nВкусы: Жасмин малина, Киви маракуйя гуава, Персик манго арбуз, Перечная мята, Гранат виноград, Кислое яблоко виноград, Кислый вишнёвый лёд, Клубника питая, Арбуз, Алоэ виноград, Блю раз лимон, Виноград, Вишня, Вишня клубника лимон, Гранат лайм грейпфрут, Клубника арбуз, Клубника малина лёд, Лимон чай, Манго, Маракуйя, Персик лимон, Смородина, Энергетик, Ягодный микс, Яблоко чёрная смородина, Арбуз мята, Чёрная мята, Кокосовая вода, Клюква чёрная смородина, Виноград дыня, Грейпфрут виноград, Личи арбуз, Манго ананас, Персик вишня лимон, Ананас гуава, Гранат ананас.",
+    "Lost 10 набор": "Цена: 1499 ₽\nВкусы: Вишня кола лёд, Вишня персик лимонад, Виноград, Лимон лайм, Манговый твист, Арбуз вишня.",
+    "Lost Mary MO 30": "Цена: 2299 ₽\nВкусы: Яблоко гуава, Черника малина лёд, Вишня лайм, Вишня, Киви маракуйя гуава, Манго ягоды, Горная мята, Грушевый лимонад, Гранатовый всплеск, Кислый виноград лёд, Кислый лимон грейпфрут, Кислый ананас лёд, Кислая клубника питахайя, Клубника киви, Ледяной арбуз.",
+    "Lost Vape Rebar": "Цена: 1299 ₽\nВкусы: Манго лёд, Двойное яблоко лёд, Персик лёд, Арбуз лёд, Клубника лёд.",
+    "Aspark SP 26": "Цена: 1399 ₽\nВкусы: Черника лёд, Двойное яблоко, Зелёное яблоко, Лимон грейпфрут, Ягодный микс, Малина грейпфрут, Малина зелёное яблоко.",
+    "Waka 41000": "Цена: 2550 ₽\nВкусы: Арбуз лёд, Белый виноград лёд, Виноградный леденец лёд, Вишня лёд, Вишня черника малина, Кислая жвачка черника малина, Кислое яблоко виноград, Кислое яблоко лёд, Клубника виноград, Клубника малина вишня лимонад кислый, Клубника лимонад кислый, Лимон лайм содовая, Малина вишня лимонад кислый, Ментол лёд, Микс ягод лимонад кислый, Тройная ягода ментол, Тройное манго мороженое, Черника арбуз лёд, Черника малина лёд, Черника малина лимонад кислый, Черника малина ментол.",
+    "Waka FT 38000": "Цена: 2399 ₽\nВкусы: Арбуз лёд, Виноград грейпфрут лимонная содовая, Виноградная конфета лёд, Вишня лёд, Капучино шоколад, Кислое яблоко лёд, Клубника арбуз лёд, Клубника ваниль, Клубника киви лёд, Клубника лимонная содовая, Кола лимон, Лимон лайм ментол, Манго ваниль, Ментол лёд, Микс ягод лимонная содовая, Табак ваниль, Тройная ягода лёд, Черника малина лёд, Черника малина ментол, Энергетик лимон.",
+    "Waka DM 30000": "Цена: 2249 ₽\nВкусы: Арбуз, Арбуз персик с кислинкой, Виноградный мармелад, Вишня, Гавайский лимонад, Ежевика черника малина, Зелёный виноград, Земляника, Кислое яблоко, Кислый мармелад, Клубника виноград, Клубника малина, Клюква виноград, Клюква лимон, Ледяное мокко, Лимон морская соль, Лимонная кола, Ментоловая черника малина, Мята, Огурец лёд лайм, Сакура виноград, Тройная ягода, Черника клюква вишня, Черника малина, Яблоко груша.",
+    "Waka soPRO 20000": "Цена: 2199 ₽\nВкусы: Арбуз, Арбуз вишня, Арбуз мята, Вишня, Ежевика черника малина, Зелёный виноград, Капучино, Киви маракуйя гуава, Кислое яблоко, Клубника арбуз, Клубника виноград, Клубника киви, Клубника малина, Клубника лёд, Клюква виноград, Лёд лайм, Лёд ментол, Малиновая кола, Манго ягоды, Минеральная вода, Мята, Персик малина, Сакура виноград, Смузи персик лимон, Тройная ягода, Черника вишня клюква, Черника малина, Черника малина мята, Энергетик чёрная смородина, Яблоко груша.",
+    "Waka 10000": "Цена: 1899 ₽\nВкусы: Арбуз, Виноград яблоко, Вишнёвая шипучка, Вишня, Голубая малина виноград, Гуава малина, Ежевика, Кактус апельсин.",
+    "Puffmi 20 Tank": "Цена: 1849 ₽\nВкусы: Яблоко фенда, Черничный лёд, Черника малина, Вишня лимон, Ледяная мята, Лесные ягоды, Ледяной чёрный чай, Личи арбуз клубника, Манго улун, Персиковый лёд, Гранат лайм, Рубиновый грейпфрут, Сакура виноград, Кислый ананас, Клубничная энергия, Клубничный арбуз жвачка, Клубничный йогурт лёд, Арбузный лёд.",
+    "Puffmi 16 Tank": "Цена: 1649 ₽\nВкусы: Двойное яблоко, Ягодный пирог, Ледяная кола, Коньяк шоколад, Зелёное манго, Апельсин киви.",
+    "Puffmi 20 PURE": "Цена: 1899 ₽\nВкусы: Яблочная фанта, Рубиновый грейпфрут, Клубника киви, Черника малина, Виноград апельсин мята.",
+    "Mary OS 12": "Цена: 1549 ₽\nВкусы: Яблоко персик виноград; Черника малина лёд; Вишня лимон; Вишня малина лайм; Виноград лёд; Лимон лайм; Горная мята; Грушевый лимонад; Перечная мята; Ананас апельсин; Гранатовый сок; Кислое яблоко лёд; Кислый виноград лёд; Кислая малина; Клубника грейпфрут; Клубника киви; Клубника арбуз; Тропическое дерево; Арбузный лёд.",
+    "Lost Mary OS 25": "Цена: 2249 ₽\nВкусы: Ледяная ежевика; Черника лайм; Черника малина лимонад; Вишня лайм лёд; Двойное яблоко лёд; Вишнёвая кола; Лимон лайм; Виноград лимон лайм; Зелёное яблоко маракуйя киви; Киви дыня яблоко; Персик манго лёд; Ананас манго лёд; Ананас кокос лёд; Ананас питайя грейпфрут; Клубника персик вишня; Ледяной арбуз.",
+    "X Link Device": "Цена: 1699 ₽\nВкусы: Жасмин малина; Киви маракуйя гуава; Персик манго арбуз; Перечная мята; Гранат виноград; Кислое яблоко виноград; Кислый вишнёвый лёд; Клубника питая; Арбуз.",
+    "X Link Картридж": "Цена: 999 ₽\nВкусы: Жасмин малина; Киви маракуйя гуава; Персик манго арбуз; Перечная мята; Гранат виноград; Кислое яблоко виноград; Кислый вишнёвый лёд; Клубника питая; Арбуз; Алоэ виноград; Блю раз лимон; Виноград; Вишня; Вишня клубника лимон; Гранат лайм грейпфрут; Клубника арбуз; Клубника малина лёд; Лимон чай; Манго; Маракуйя; Персик лимон; Смородина; Энергетик; Ягодный микс; Яблоко чёрная смородина; Арбуз мята; Чёрная мята; Кокосовая вода; Клюква чёрная смородина; Виноград дыня; Грейпфрут виноград; Личи арбуз; Манго ананас; Персик вишня лимон; Ананас гуава; Гранат ананас.",
+    "Lost 10 набор": "Цена: 1499 ₽\nВкусы: Вишня кола лёд; Вишня персик лимонад; Виноград; Лимон лайм; Манговый твист; Арбуз вишня.",
+    "Lost Mary MO 20": "Цена: 1849 ₽\nВкусы: Черника малина лёд; Вишня малина лайм; Двойное яблоко; Грейпфрут; Грейпфрут зелёный чай; Виноградный лёд; Зелёное яблоко; Зелёное яблоко маракуйя киви; Ледяной чай; Жасмин малина; Лимон лайм; Ледяная мята; Мятный морозный бриз; Кислая ежевика черника; Кислый ананас лёд; Кислый малиновый джем; Арбуз вишня; Ледяной арбуз; Белый персик.",
+    "MO30000": "Цена: 2299 ₽\nВкусы: Яблоко гуава; Черника малина лёд; Вишня лайм; Вишня; Киви маракуйя гуава; Манго ягоды; Горная мята; Грушевый лимонад; Гранатовый всплеск; Кислый виноград лёд; Кислый лимон грейпфрут; Кислый ананас лёд; Кислая клубника питайя; Клубника киви; Ледяной арбуз.",
+    "Lost Mary PA 30": "Цена: 2299 ₽\nВкусы: Арбуз кислый персик; Банан мята; Виноград клюква; Вишня чёрная смородина; Горная мята; Грейпфрут лайм; Дыня арбуз лёд; Кислая ежевика лёд; Кислая клубника питайя; Кислый виноград лёд; Клубника вишня малина; Ледяной арбуз; Персик зелёный виноград; Тропический манго; Хвоя; Чай со льдом лимон лайм; Чёрная мята лёд; Черника малина лёд; Черника чёрная смородина.",
+    "PA30000": "Цена: 2299 ₽\nВкусы: Арбуз кислый персик; Банан мята; Виноград клюква; Вишня чёрная смородина; Горная мята; Грейпфрут лайм; Дыня арбуз лёд; Кислая ежевика лёд; Кислая клубника питайя; Кислый виноград лёд; Клубника вишня малина; Ледяной арбуз; Персик зелёный виноград; Тропический манго; Хвоя; Чай со льдом лимон лайм; Чёрная мята лёд; Черника малина лёд; Черника чёрная смородина.",
+    "Lost Vape 50 Orion Bar": "Цена: 1999 ₽\nВкусы: Клубника банан; Чёрный смородиновый лимонад; Мята; Ягодный микс.",
+    "Beer 10": "Цена: 1299 ₽\nВкусы: Банан; Микс ягоды; Черника; Вишня лимон; Кола лёд; Виноград; Манго персик арбуз; Манго; Мята; Апельсин лимон лёд; Персик; Кислое яблоко; Клубника; Табак.",
+    "Elfbar GH23000": "Цена: 1599 ₽\nВкусы: Баха сплэш; Ежевика груша; Черника малина лёд; Ледяной виноград; Зелёное яблоко лёд; Киви питахайя; Лайм грейпфрут лайм; Мята; Персик манго арбуз; Ананас сливы лайм мята; Сакура виноград; Клубника банан; Клубника лёд; Ледяной арбуз.",
+    "Elfbar Booster": "Цена: 1999 ₽\nВкусы: Черника малина лёд; Ледяной арбуз мята; Виноград клюква; Зелёный чай грейпфрут; Черника роза мята; Кислый лайм; Чай лимон лайм; Чай лесные ягоды; Грушевый лимонад; Ананас питахайя грейпфрут; Гранатовый всплеск; Малина клубника; Леденец кислое яблоко; Кислое яблоко арбуз; Леденец кислая ежевика; Кислая ежевика лёд; Леденец кислая вишня; Кислая клубника питахайя; Арбуз вишня; Ледяной арбуз.",
+    "Puffme DURA 9000": "Цена: 1399 ₽\nВкусы: Ледяной банан; Черника лёд; Черника малина; Холодная мята; Двойное яблоко; Энергетический взрыв; Виноград медовая дыня; Ледяная кола; Манго апельсин арбуз; Ледяной персик; Ананасовый лимонад; Микс ягоды лёд; Радужные конфетки; Красный грейпфрут; Клубничное банановое мороженое; Клубника манго лёд; Табак; Клубника арбуз; Тройное манго; Арбузная жвачка; Ледяной арбуз; Вишня лимон; Кислое яблоко со льдом; Кислый ягодный лимонад с вишней; Клюква виноград; Лайм мята энергетик; Лимон лайм; Малина грейпфрут; Маракуйя зелёный чай; Мятный ментос; Мятный мохито.",
+    "Puffme DURA 18000": "Цена: 1799 ₽\nВкусы: Ананасовый лимонад; Виноград алоэ; Виноград грейпфрут; Виноград дыня; Вишневая кола; Вишня лимон; Киви маракуйя; Кислая арбузовая конфета; Кислое яблоко; Клубнично-банановое мороженое; Ледяная мята.",
+    "GANG XBOX 8000": "Цена: 1599 ₽\nВкусы: Ананас малина вишня; Апельсин киви; Арбуз черника; Бабл гам; Виноград груша; Голубая малина с манго; Жвачка банан апельсин; Жвачка с лесными ягодами; Землянично грушевый мохито; Клубника банан мята; Кола с лесными ягодами; Красный виноград с арбузом; Ледяная дыня с вишней; Ледяная мятная жвачка; Ледяная черника смородина; Малина яблоко мята; Малиновая кола; Мороженое с лесными ягодами; Мохито земляника черешня; Тархун; Фанта с черешней; Холодные тропические фрукты; Цитрусовый микс с дыней; Черешня бабл гам; Черника малина мята; Черничный пирог; Энергетик с земляникой; Энергетик с черешней; Яблоко клубника личи; Яблочная фанта.",
+    "Gang Immortal 16000": "Цена: 1799 ₽\nВкусы: Ананас банан персик; Апельсиновый бабл гам; Арбузный спрайт; Бабл гам; Ванильная кола; Вишнево арбузный бабл гам; Вишнево виноградный смузи; Голубая малина с черешней; Дыня апельсин клубника; Землянично малиновая фрутелла; Земляничный спрайт; Кислые червячки; Кола с голубикой; Малиновое мороженое; Малиново яблочный мохито; Маунтин Дью; Медовик с солёной карамелью и фундуком; Мороженое манго клубника; Мятные лесные ягоды; Смузи груша лайм малина; Тропический лайм с бананом; Тропический скитлс; Фанта со смородиной; Черничный бабл гам; Чупа чупс кола.",
+    "Gang Force 10000": "Цена: 1649 ₽\nВкусы: Вишнёвое мохито; Банан киви; Кола; Клубничная жвачка; Фанта с лесными ягодами.",
+    "Gang Lux 12000": "Цена: 1699 ₽\nВкусы: Клубника ананас мята; Апельсиновый спрайт; Фруктовый лимонад; Кола с черешней; Энергетик смородина; Фанта с голубой малиной; Земляничное мороженое; Бабл гам; Арбуз бабл гам; Арбузное мохито.",
+    "Gang Arctic 20000": "Цена: 1899 ₽\nВкусы: Арбузная жвачка; Арбуз черешня; Бабл гам; Барбарис; Виноградный энергетик; Вишнево банановое мороженое; Грушевый спрайт; Кола с ежевикой; Ледяная мята; Малина смородина; Малиновая жвачка; Малиновая кола; Мороженое с голубикой; Смузи земляника-черешня; Смузи клубника-манго-лайм; Табак с мятой; Тропическая жвачка; Тропические лесные ягоды; Энергетик черешня мята.",
+    "Gang Armor 25000": "Цена: 1999 ₽\nВкусы: Апельсиновый бабл гам; Апельсиновый какао; Арктическая мятная жвачка; Бабл гам; Грушевый йогурт с ванилью; Дыня с мятой; Карамельная дыня; Карамельная кола; Кислый виноград; Клубника дыня ананас; Клубника черешня мята; Лимонное мороженое; Манго маракуйя клубника; Смородина кокос персик; Смородина манго клубника; Черничный мохито.",
+    "ICEBERG XXL": "Цена: 1229 ₽\nВкусы: Ананас банан апельсин; Егермейстер; Ежевика со льдом; Кислый лимон с киви; Клубника малина лимон; Клубнично-банановый смузи; Лимон мята; Маунтин Дью; Освежающая мята; Склитлс-спрайт; Черничный лимонад айс; Энергетический напиток яблоко-киви-айс.",
+    "HQD HIT": "Цена: 899 ₽\nВкусы: Апероль шприц; Ароматный глинтвейн; Банановый кекс; Блины с мёдом; Вафли с кленовым сиропом; Чёрный чай с ягодным вареньем; Ягода мушмулла.",
+    "HQD ULTIMA PRO": "Цена: 1399 ₽\nВкусы: Арбуз; Виноград; Вишня; Гранатовый сок смородина лимон; Ежевика; Жвачка; Киви лимон; Кислая брусника; Кислая малиновая сахарная вата; Кислые мармеладные червячки; Кислые яблочные леденцы; Кислый; Кислый вишнёвый мармелад; Кислый лимонный леденец; Клубника киви; Кола; Ледяная мята; Лимон лайм; Малина арбуз; Манго апельсин арбуз; Мишки гамми; Нектарин; Сочная груша; Чёрная смородина; Черника; Черника малина виноград; Черника мята; Чистый.",
+    "HQD GLAZE": "Цена: 1549 ₽\nВкусы: Ананас; Арбузная мятная жвачка; Арбуз со льдом; Виноград; Виноград малина; Вишневая газировка; Вишня со льдом; Гранатовый сок смородина лимон; Грейпфрут и красный сицилийский апельсин; Дикая клюква; Ежевика; Кислые мармеладные червячки; Клубника мята лимон; Кола лимон; Кола со льдом; Лаймовая газировка; Ледяная мята; Манго; Мишки гамми; Мятная жвачка; Персик нектарин и абрикосовая косточка; Сладкая мята; Табак; Тройная ягода; Холодный чай со смородиной и лимоном; Чёрная смородина; Черника; Черника малина виноград; Чистый; Яблочный сок.",
+    "HQD NEO": "Цена: 1599 ₽\nВкусы: Ананас; Арбуз; Арбузная жвачка; Ванильная кола; Виноград; Виноградный энергетик; Вишня; Вишня кола; Гранатовый сок со смородиной; Грейпфрутовый лимонад; Доктор черри; Ежевика; Ежевика маракуйя; Жвачка; Киви лимон; Кислые мармеладные червячки; Классический энергетик; Клубника арбуз; Клубника киви; Кола; Кола лимон; Лимон лайм; Малина арбуз; Малиновый лимонад; Манго; Мишки гамми; Мята хвоя лесные ягоды; Нектарин; Персик; Чёрная смородина; Черника; Черника малина; Черника малина виноград; Черника мята; Черничный лимонад; Энергетик яблоко киви; Ягодные леденцы.",
+    "HQD CUVIE X": "Цена: 1899 ₽\nВкусы: Арбуз; Арбузная жвачка; Виноград; Виноградный энергетик; Вишневая косточка; Грейпфрут красный сицилийский апельсин; Двойное манго; Двойной ананас; Ежевика; Ежевика вишня гранат; Жвачка; Кислая лимонная кола; Кислое зелёное яблоко киви; Кислые мармеладные червячки; Кислый лимон лайм; Кола; Кола ваниль; Ледяная мята; Малина арбуз; Маракуйя дыня черника; Мишки гамми; Мятная жвачка; Мятное майами; Персик ягоды; Сладкая мята; Сладкие ананасовые колечки; Тройная ягода; Чёрная смородина; Черника; Черника малина виноград; Черника малина лимонад; Чёрный чай с лимоном; Чистый.",
+    "CLICK PLUS 30000": "Цена: 2099 ₽\nВкусы: Арбуз жвачка; Арбуз ледяная мята; Виноград ледяная мята; Ежевика ледяная мята; Ежевика питахайя; Ежевика черника малина вишня; Клубника арбуз; Клубника банан; Клубничное мороженое мятный тёмный виноград; Лаймовая газировка тростниковая мята; Ледяная мята жвачка; Малина арбуз; Манго ледяная мята; Манго персик; Персик ментос; Персик ягодный микс; Сибирь хвоя и лесные ягоды; Сигара карамельный табак; Табак ванильное мороженое; Черника вишня; Черника ледяная мята; Черника малина; Черника малина виноград.",
+    "HQD 25000": "Цена: 1999 ₽\nВкусы: Сладкая мята; Клубника арбуз; Киви маракуйя гуава; Драгонфрут кола лимон; Кислый лимон лайм; Кола ваниль; Ежевика вишня; Кола лимон; Свежий; Клубника арбуз.",
+    "Roqy L 20000": "Цена: 2399 ₽\nВкусы: Ананас манго; Арбуз; Вишня; Вишня черника клюква; Грейпфрут лимон лайм; Дюшес; Ежевика мята; Кислая черника малина; Кислое киви маракуйя; Кислое яблоко; Клубника киви; Клубника лемонграсс; Минеральная вода; Клюква виноград; Мята; Сакура виноград; Энергетик чёрная смородина; Ягодный микс; Слива лайм.",
+    "HQD 9": "Цена: 1349 ₽\nВкусы: Ягодные леденцы; Арбуз со льдом; Гранатовый сок смородина лимон.",  
+    "HQD 5000": "Цена: 1049 ₽\nВкусы: Арбуз банан; Клубника драгонфрут; Гренадин; Ананас манго персик; Кола лимон лайм; Бабл гам; Ежевика мята; Клубника манго.",  
+    "HQD 5500 картридж": "Цена:  — ₽\nВкусы: Ананас манго персик; Сладкая мята; Манго; Мармеладные мишки; Кола; Красный мохито; Кола лимон; Арбузная жвачка; Яблоко груша; Кислые червячки мармелад; Апельсиновая газировка; Манго клубника; Манго черника; Клубника виноград; Черника; Ягодный сорбет; Черничная мята.",  
+    "Моранди Альфа 40000": "Цена: 1999 ₽\nВкусы: Ананас; Ананас кокос; Мята; Манго апельсин арбуз; Малина арбуз; Манго; Черника малина лимонад; Апельсин грейпфрут; Вишня; Медовая дыня; Арбуз; Клюквенная сода.",  
+    "Inflave 8": "Цена: 1299 ₽\nВкусы: Вишня нектар; Вишня персик лимон; Дюшес; Ананас кокос; Гавайская свежесть.",  
+    "Inflave mini": "Цена: 699 ₽\nВкусы: Лимон мята; Мятное драже; Лимонад голубика малина; Арбуз; Вишня лимон персик; Чёрная смородина.",  
+    "Inflave 2200": "Цена: 999 ₽\nВкусы: Банановый сорбет; Виноград; Вишнёвая кола; Грейпфрут; Гуава ананас; Имбирный лимонад; Карамельный попкорн; Киви лимон; Клюквенная сода; Кокосовое мороженое; Лайм мохито; Лайм яблоко мята; Лиловая слива; Малиновый йогурт; Манго маракуйя; Мармеладный взрыв; Мятное драже; Персиковый чай; Спелый мандарин; Черника; Эрл Грей; Ягодный микс.",  
+    "Inflave Zero 2200": "Цена: 999 ₽\nВкусы: Гранат смородина; Лемонграсс; Малина жасмин; Малиновый арбуз; Мармеладный взрыв; Мятная вишня; Персиковый чай; Секс на пляже.",  
+    "Geek Bar Pulse X 25000": "Цена: 1499 ₽\nВкусы: Виноград малина лёд; Вишня лайм; Киви маракуйя; Кислое яблоко лёд; Кислый боярышник лёд; Кислый виноград лёд; Клубника банан; Клубничная жвачка; Малина гранат; Манго персик арбуз; Сочный персик лёд; Тройная дыня лёд; Черника лёд; Яблоко огурец; Ягодный микс лёд.",  
+    "Pafos 20000": "Цена: 1899 ₽\nВкусы: Вишня кола; Вишня лимон; Грейпфрут; Двойное яблоко; Дикие ягоды; Киви лимон; Клубника арбуз; Клюква виноград; Клюква содовая; Кокосовое мороженое; Кофеин; Лимончелло; Мармеладные мишки; Мультифрукт; Мята ментол эвкалипт; Мятный чай; Сладкая мята; Тропический; Черника малина лимон; Яблочный леденец; Ягодный йогурт.",  
+    "Tyson Heavy Weight 7000": "Цена: 899 ₽\nВкусы: Яблоко дыня ягода; Яблоко персик; Лимонная выпечка; Банан орех; Вишня банан; Вишневая ягода; Вишня кола; Вишня дыня ягода; Кокос; Cran Lemon; Desert Punch; Dragon Berry; Ледяной банан; Ледяное манго; Ледяный персик; Ледяная клубника; Fruit Party; Lemon Berry; Lush Freeze; Lush Lime; Манго личи; Melonhead; Апельсиновая сода; Персик манго; Персик арбуз; Груша Party; Pineapple Gummies; Pineapple Kiwiberry; Pineapple Mango; Pineapple Melon; Малина арбуз; Seven Up; Клубника банан; Strawberry Shortcake; Клубника арбуз; Toasted Coconut; Very Berry; Арбуз; Арбузная жвачка; Арбузные мармеладки.",  
+    "UDN X 13000": "Цена: 1399 ₽\nВкусы: Яблоко клубника лимон; Банан лёд; Ежевика лёд; Голубая вата; Черника лимон; Сникерс; Персик лимонад; Кола лёд; Энергетик; Виноград; Виноград мята; Лайм лимон арбуз; Ягодный микс; Маракуйя киви; Розовый лимон; Розовый помело лёд; Малина молочный коктейль; Малина гранат лёд; Красное яблоко; Кислая смородина лимон лёд; Клубничное мороженое; Клубника маракуйя; Клубника арбуз; Клубника арбуз киви; Сладкая мята; Тропические фрукты; Арбуз; Арбуз ягоды.",  
+    "UDN 12000": "Цена: 1299 ₽\nВкусы: Персик манго; Клубника лёд; Банан манго; Персик арбуз; Арбуз.",  
+    "Husky Air Max 2500": "Цена: 1699 ₽\nВкусы: Yoggi doggi; Tornado rasp; Fresher.",  
+    "Husky 10000": "Цена: 1299 ₽\nВкусы: Mint wind.",  
+    "Husky 15000": "Цена: 1499 ₽\nВкусы: Ананас личи банан; Фисташковое мороженое; Клубника мята; Киви лёд; Черника лимонад; Ананас кокос; Кола лёд; Ананас дыня манго; Мятная жвачка.",  
+    "Husky 18000": "Цена: 1599 ₽\nВкусы: Ананас дыня манго лёд; Апельсин банан яблоко лёд; Энергетик лёд; Киви лёд; Манго лёд; Малина лёд; Смородина виноград; Арбуз мята жвачка.",  
+    "Geekbar 5000": "Цена: 899 ₽\nВкусы: Киви лимон; Тройная ягода; Клубника манго лёд; Белая жвачка лёд; Малина арбуз; Клубника арбуз жвачка; Кислое яблоко лёд; Арбуз клубника кокос; Мята.",  
+    "Geekbar 800": "Цена: 999 ₽\nВкусы: Арбуз лёд; Ежевика лёд; Банановое мороженое; Виноград; Персик лёд; Манго персик арбуз.",  
+    "Viento 6000": "Цена: 899 ₽\nВкусы: Табак ментол; Вишнёвый табак.",  
+    "Viento 15000": "Цена: 1159 ₽\nВкусы: Бабл гам; Мята; Алоэ виноград; Абрикос персик; Кола виски; Яблочное шампанское.",  
+    "Boss 16000": "Цена: 1059 ₽\nВкусы: Клубника лёд; Черничный лёд; Розовый виноград; Красное яблоко лёд; Лимонад черника малина; Клубника вишня лимон; Клюквенная сода; Сочный персик.",  
+    "Boss 15000": "Цена: 1099 ₽\nВкусы: Черника малина лимон; Клубника грейпфрут; Розовый виноград; Голубика малина; Зелёный манго; Ананас лимон арбуз.",  
+    "Fummo view 22000": "Цена: 1499 ₽\nВкусы: Клубника мохито.",  
+    "Fummo 7500": "Цена: 1059 ₽\nВкусы: Миндальное мороженое; Фруктовые конфеты; Гуава клубника нектарин; Ананасовая газировка.",  
+    "Fummo 9000": "Цена: 1099 ₽\nВкусы: Слива вишня виноград; Смородина клюква; Жвачка с виноградом; Кокосовое мороженое; Персик лаванда; Груша бергамот; Тропический взрыв; Груша ананас; Сахарная вата цитрус; Персик гуава; Гуава папайя; Яблочные мармелады; Ягодный йогурт.",  
+    "Fummo 10000": "Цена: 1299 ₽\nВкусы: Энергетик.",  
+    "Moji Ultra 16000": "Цена: 1499 ₽\nВкусы: Кола лимон; Мята лёд.",  
+    "Bugatti 7000": "Цена: 999 ₽\nВкусы: Клубника арбуз; Манго мёд; Вишня кола; Тропическое манго; Киви драгон берри; Ежевика айс.",  
+    "Force 10000": "Цена: 1399 ₽\nВкусы: Апельсин малина; Клубника алоэ; Лимон лайм клюква; Ягодный лимонад; Крем брюле с клубникой.",  
+    "Force 5000": "Цена: 999 ₽\nВкусы: Ледяной персик; Личи; Фруктовый мармелад; Клубничный коктейль; Гуава маракуйя; Тропические фрукты; Лесные ягоды; Кола лимон; Клубничное мороженое.",  
+    "Force 6000": "Цена: 1099 ₽\nВкусы: Яблоко персик; Алоэ виноград; Фруктовый джем; Киви лимон.",  
+    "Cnpt 6000": "Цена: 1099 ₽\nВкусы: Табак; Грейпфрут; Энергетик; Апельсиновое мохито; Лимон лайм.",  
+    "Cnpt 14000": "Цена: 1399 ₽\nВкусы: Лемонграсс кокос; Зелёный чай; Конфета ананас слива; Черешня киви; Мятная жвачка.",  
+    "Cnpt 2000": "Цена: 799 ₽\nВкусы: Малина арбуз; Ледяная гуава; Цитрус арбуз грейпфрут; Дыня.",  
+    "Podonki 7000": "Цена: 1099 ₽\nВкусы: Тутовый виноград.",  
+    "Podonki 6000": "Цена: 1059 ₽\nВкусы: Манго; Клубника; Маракуйя.",  
+    "Angry Vape 10000": "Цена: 999 ₽\nВкусы: Киви; Маракуйя; Ананас; Листовые леденцы; Кислые червячки; Грейпфрут с малиной; Синяя малина.",  
+    "Plonq Meta Lite": "Цена: 2399 ₽.",  
+    "Картридж нез.": "Цена: 549 ₽.",  
+    "Картридж зап.": "Цена: 599 ₽\nВкусы: Мята; Кислый лимон; Кислое яблоко; Вишня мята; Смородина хвоя; Клубника киви.",  
+    "Hid go Vape": "Цена: 399 ₽\nОписание: Одноразовое устройство.",  
+    "Oxva Nexlim": "Цена: 2699 ₽.",  
+    "Oxva Xlim Sq Pro 2": "Цена: 2999 ₽.",  
+    "Oxva Xlim Se": "Цена: 1899 ₽.",  
+    "Oxva Xlim Go": "Цена: 1499 ₽.",
+    "Brusko Minican 3": "Цена: 2399 ₽.",  
+    "Brusko Minican 4": "Цена: 2799 ₽.",  
+    "Brusko Minican 5": "Цена: 2999 ₽.",  
+    "Vaporesso x ros": "Цена: mini 2299 ₽; Pro 3299 ₽; 4 — 3199 ₽; 5 — 3249 ₽.",  
+    "Voopo": "Argus 2499 ₽; Vmate E 2799 ₽; Vmate E2 2899 ₽; Vmate Pro 2999 ₽.",  
+    "Geekvape h 45": "Цена: 3199 ₽.",  
+    "Geekvape h45 classic": "Цена: 2999 ₽.",  
+    "Lost Vape Ursa Nano": "Цена: 1899 ₽.",  
+    "Lost Vape Ursa Nano Pod Kit": "Цена: 1399 ₽.",  
+    "Lost Vape Ursa Baby": "Цена: 1799 ₽.",  
+    "Lost Vape Thelma Elite": "Цена: 2899 ₽.",  
+    "Lost Vape Thelma Elite 40": "Цена: 2899 ₽.",  
+    "Lost Vape Ursa Epoch": "Цена: 1399 ₽.",  
+    "Табак жевательный": "Цена: 549 ₽\nВкусы: Odens tar ваниль; Odens tar cherry slim; Odens tar grapefruit; Odens tar cold mini; Odens tar double mint.",  
+    "Siberia": "Цена: 499 ₽\nВкусы: Siberia x tremly red; Siberia currant strong; Siberia extremely strong.",  
+    "Dzen": "Цена: 549 ₽\nВкусы: Strong mint; Menthol.",  
+    "Luft ватки": "Цена: 399 ₽.",  
+    "Lost Mary 5 MO": "Цена: 1199 ₽\nВкусы: Кислый взрыв; Клюквенная сода; Московский роман; Арбузный лёд; Черника малина вишня; Фруктовый сок.",
+    "Plonq Instabar 5": "Цена: 899 ₽\nВкусы: Арбуз; Виноград; Черника; Клубника банан; Манго маракуйя; Лимон мята.",
+    "Plonq Instabar 10": "Цена: 1399 ₽\nВкусы: Арбуз; Виноград; Черника; Клубника банан; Манго маракуйя; Лимон мята; Ягодный микс; Дыня; Кола лимон; Киви клубника.",
+    "Must Have Undercoal": "Цена: 299 ₽\nВкусы: Alova; Apple Drops; Araram; Baikal; Banana Mama; Barberry Candy; Berry Holls; Berry Mors; Black Currant; Blackberry; Blueberry; Cacao; Candy Cow; Caribbean Rum; Cheesecake; Cherry-Cola; Cherry Juice; Choco Mint; Cinnamon Roll; Citrus Spritz; Coconut Shake; Cola; Cookie; Cranberry; Cream Soda; Cucunade; Earl Grey; Eldberry; Estragon; Feijoa; Fizzy Dizzy; Forest Berries; Frosty; Garnet Grape; Grapefruit; Green Fizz; Guanapapa; Honey Holls; Ice Cream; Ice Mint; Jumango; Kiwi Smoothie; Lemon-Lime; Lemon-Pie; Lemon Tonic; Lemongrass; Mad Pear; Mandarin; Mango Sling; Marula; Melonade; Milky Rice; Morocco; Nord Star; Orange Team; Paradise; Passion Plum; Pearl Pool; Pineapple Rings; Pinkman; Prosecco; Raspberry; Red Bomb; Red Tea; Rocketman; Ruby Grape.",  
+    "Табак для кальяна НАШ": "Цена: 449 ₽\nВкусы: Барбарис; Виноград мята; Дыня йогурт; Зелёное яблоко; Кислая малина; Мультифрукт; Смородина чабрец; Ягодный; Арбуз ягоды; Алоэ клубника; Вишнёвый сок; Ёлки ягоды ананас; Земляника; Индиго (Черника малина бузина); Лавандовый тоник; Ледяной арбуз; Малина; Скитлс.",  
+    "Brusko": "Цена: 259 ₽\nВкусы: Груша с дыней; Дыня с ананасом; Дыня с кокосом и карамелью; Зелёное яблоко; Киви с яблоком; Кокос со льдом; Ледяная дыня; Ледяная смородина; Лимонад Буратино; Лимонный йогурт; Пина колада; Сибирский лимонад; Спелая земляника; Таёжные ягоды; Тик так; Тропический сок; Фейхоа с ягодами и маракуйей; Холодок; Энергетик; Ягодный сорбет; Банан; Папайя; Сливочная карамель.",  
+    "Black Burn Табак": "Цена: 379 ₽\n Вкусы: Raspberry Shock (Кислая малина); Red Energy (Энергетик); Red Kiwi (Красный киви); Red orange (Красный апельсин); Rising star (Манго и маракуйя); Salak (Фрукт Салак); Shock currant shock (Кислая черная смородина); Siberian Soda (Лимонад «Байкал»); Skittles (Скиттлз); Something Tropical (Тропический микс); Something berry (Ягодный микс); Strawberry jam (Клубничный джем); Strawberry Coconut (Клубника с кокосом и эвкалиптом); Summer Basket (Ягодный микс); Sunday sun (Апельсин, грейпфрут и лимон); Tik Tak (Драже «Тик Так» с апельсином); Watermelon (Арбуз); White Grape (Белый виноград); На Чиле (Тропический сок).",
+    "Табак для кальяна Дарксайд Шот": "Цена: 390 ₽\nВес: 30 г\nВкусы: Азовский, Алтайский, Альпийский, Амурский, Байкальский, Балтийский, Бурятский, Волжский, Восточный, Вятский, Гавайский, Горный, Донской, Западный, Камчатский, Карельский, Карибский, Каспийский, Коктейльный, Кольский, Конфетный, Крымский, Кубанский, Курильский, Куршский, Ладожский, Ленский, Лимонадный, Невский, Онежский, Островной, Охотский, Пляжный, Полярный, Приморский, Пустынный, Саянский, Северный, Сибирский, Столичный, Таёжный, Тайский, Таманский, Токийский, Тосканский, Тропический, Уральский, Фруктовый, Центральный, Чукотский, Южный, Ягодный, Якутский.",
+    "Табак для кальяна Дарксайд Кор A": "Цена: 390 ₽\nВес: 30 г\nВкусы: Адмирал Акбар Дженерал, Айс Гренни, Базил Бласт, Бананапапа, Барви Орандж, Барви Цитрус, Бассберри, Баунти Хантер, Бергамонстр, Блэкберри, Блэккеррент, Блюберрибласт, Брейкинг Ред, Вайлд Форест, Вайлдберри, Ваффл Шаффл, Вирджин Пич 2.0, Вирджин Пич, Глич Айс Ти, Гол, Грин Бим, Грин Мист, Грэйп Кор, Гуава Ребел, Дарк Айскрим, Дарк Минт, Дарк Пешен, Дарксайд Кола, Дарксупра, Десерт Игл, Дженерис Распберри, Кали Грейпфрут 2.0, Кашмир Гоа Джава, Киллер Милк, Код Черри, Космо Флауэр, Космос, Крем Сода, Кристал Грейп, Лемонбласт, Манго Ласси 2.0, Нидлз, Нордберри, Пайнепл Пульс, Пир, Помелоу, Полар Крим, Раф ин Зе Джангл, Ред Алерт, Ред Раш, Ред Ти, Ретро Эпл, Редберри, Рэд Зеппелин, Сайбер Киви, Салбей, Свит Комет, Спэйс Джем, Старлайм, Строуберри Лайт, Супермят, Супернова, Топ Гам, Торпедо, Тропик Рэй, Фолинг Стар, Фрутталлити, Хани Даст, Черри Рокс.",
+    "Табак для кальяна Дарксайд Экспириенс": "Цена: 390 ₽\nВес: 30 г\nВкусы: Алоха Эль, Банана Наскар, Баттл Эппл, Берри ВС, Вандал Кола, Гранэйд Аркэйд, Грейп энд Фьюриос, Изи Фризи, Кейк Флип, Кэнди Крю, Лайм Ап, Мараскини, Минтслайд, Мохито Йота, Мульти Фрути, Пайн Крайм, Пвп Корнер, Петрол Хэдз, Пинкмания, Резидент Киви, Скиттл Стрит, Турбо Ти, Ультимейт Пич, Урбан Джин, Цитрус Вейф, Цитрус Про.",
+    "Табаки Арабские в ассортименте": "Цена: 229 ₽.",  
+    "Seven Star Кальян": "Цена: 5999 ₽.",  
+    "Кальян AMY": "Цена: 4999 ₽.",  
+    "Кальян маленький": "Цена: 1999 ₽.",  
+    "Кальян средний": "Цена: 2599 ₽.",  
+    "Чаша для кальяна": "Цена: 449 ₽.",  
+    "Щипцы": "Цена: 199 ₽.",  
+    "Уголь": "Цена: 249 ₽.",  
+    "Трубки для курения": "Цена: 249 ₽ (в ассортименте).",  
+    "Колбы": "Маленькая — 99 ₽; Средняя — 159 ₽; Большая — 299 ₽; Супер большая — 359 ₽; Гигантская — 459 ₽.",  
+    "Табаки для самокруток": "Цена: 499 ₽ (в ассортименте).",  
+    "Фильтры": "Цена: 199 ₽.",  
+    "Машинка": "Цена: 199 ₽.",  
+    "Гриндер малый": "Цена: 99 ₽.",  
+    "Гриндер большой": "Цена: 449 ₽ (в ассортименте).",  
+    "Картриджи": "Цена: 349 ₽\n Цена 349 ₽ за штуку; Упаковка Lost Vape, Oxva — 1049 ₽; Для остальных устройств — 1199 ₽.",  
+    "Fummo AQUA": "Цена 699 ₽\nВкусы: APPLE EXPLOSION / Яблочный Взрыв, BLUE RASPBERRY LEMON / Черника Малина Лимон, CHERRY LIME / Черешня Лайм, COLA ICE / Ледяная Кола, CRANBERRY LEMONADE / Клюквенный Лимонад, FOREST BERRIES / Лесные Ягоды, JUICY PEACHES / Сочный Персик, LEMON LIME / Лимон Лайм, MINT / Мята, MIXED BERRIES / Ягодный Микс, PASSION GRAPEFRUIT / Грейпфрут Маракуйя, PEACH APPLE / Персик Яблоко, PEACH ICE TEA / Персиковый Айс Ти, Pear Soda / Грушевый Лимонад, SAKURA GRAPE / Сакура Виноград, Strawberry Kiwi / Клубника Киви, WATERMELON LEMON / Арбуз Лимон, Мятная Жвачка, Черника Мята, Ягодный энергетик",
+    "Fummo AQUA HARD": "Цена 699 ₽\nВкусы: Pear Soda / Грушевый Лимонад, Strawberry Kiwi / Клубника Киви, Арбуз Лимон, Грейпфрут Маракуйя, Клюквенный Лимонад, Ледяная Кола, Лесные Ягоды, Лимон Лайм, Мармеладки, Мохито, Мята, Мятная Жвачка, Персиковый Айс Ти, Персик Яблоко, Сакура Виноград, Сочный Персик, Фруктовые Конфеты, Черешня Лайм, Черника Малина Лимон, Черника Мята, Энергетик Яблоко Мята, Яблочный Взрыв, Ягодный Микс, Ягодный энергетик",
+    "Fummo AQUA ICE": "Цена 699 ₽\nВкусы: Арбузный Лёд, Виноградный Лёд, Голубая Малина Со Льдом, Гранатовое Мороженое, Грушевая Газировка Со Льдом, Киви Со Льдом, Клубничный Мохито Со Льдом, Ледяная Земляника, Ледяная Кола, Ледяное Яблоко, Ледяной Энергетик С Бананом, Ледяные Ягоды, Лимонад Со Льдом, Морозный Грейпфрут, Мятная Жвачка, Освежающий Лемонграсс, Освежающий Манго Шейк, Персиковый Айс Ти, Холодный Лесной Микс, Холодный Тропический Микс",
+    "Fummo AQUA SOUR": "Цена 699 ₽\nВкусы: BLACKBERRY RASPBERRY LEMONADE / Кислый Ягодный Лимонад, BLUEBERRY SOUR RASPBERRY / Черника с Кислой Малиной, BLUEBERRY YOGURT / Йогурт с Кислой Черникой, CHERRY SOUR RASPBERRY / Вишня с Кислой Малиной, LIME RASPBERRY / Малина с Лимоном, PASSION FRUIT MANGO LIME / Кислый Тропический Микс, RASPBERRY SOUR APPLE / Малина с Кислым Яблоком, SOUR APPLE / Кислое Яблоко, SOUR BLUEBERRY CHERRY CRANBERRY / Кислый Ягодный Микс, SOUR BLUE RAZ GUMMIES / Кислые Мармеладки, SOUR FRUIT GUMMIES / Кислый Фруктовый Микс, SOUR GRAPE GUMMY / Кислые Виноградные Мишки, SOUR PINEAPPLE / Кислый Ананас, SOUR PLUM GUMMY / Кислая Пастила, SOUR STRAWBERRIY / Кислая Клубника, SOUR STRAWBERRY RASPBERRY / Клубника с Кислой Малиной, SOUR SWEET POMEGRANATE / Кислый Гранат, STRAWBERRY YOGURT / Йогурт с Кислой Клубникой, WILD BERRIES / Кислые Дикие Ягоды, Кислый Лимон с Лаймом",
+    "Lost Mary Liq": "Цена 259 ₽\nВкусы: ЧЕРНАЯ СМОРОДИНА И ЯБЛОКО, ГОЛУБИКА МАЛИНА ЛЕД, ЧЕРНИЧНЫЙ АРБУЗНЫЙ ЛИМОНАД, ВИШНЯ ЛИМОН МЯТА, ЦИТРУСОВЫЙ ВОСХОД, ДВОЙНОЕ ЯБЛОКО, ЛИМОН ЛАЙМ, МЕНТОЛ, ЛЕДЯНОЙ АНАНАС, КИСЛО СЛАДКИЙ, ТРОЙНАЯ ЯГОДА СО ЛЬДОМ, ТРОЙНОЙ МАНГО, АРБУЗНЫЙ ЛЕД",
+    "Angry Vape 2": "Цена 449 ₽\nВкусы: Богомол Лизун (ягодные леденцы), Варан Комод (клубничный джем), Волк АУФ (вишня с лимоном), Вомбат Батяня (виноградная газировка), Ворон Лут (груша с ананасом), Геккон Пупырка (кислые конфеты), Ёж Кутёж (синяя малина), Жаба Анжела (грейпфрут с малиной), Кабан Анк (яблоко с малиной), Капибара Чилл (яблоко с киви), Крокодил Бревно (киви), Леопард Пятно (ананасовая газировка), Медведь Квадро (смородина с малиной и лимоном), Муравей Термит (яблоко), Носорог Лютый (ананас с яблоком), Ослик Лолкек (малиновый лимонад), Осьминог Ван Гог (гранатовый сок), Паук Меломан (малиновая газировка), Песец Байтер (смородиновый лимонад), Попугай Повтор (лимонный мармелад), Росомаха Маха (малиновый джем), Улитка ЖКХ (жвачка с виноградом), Хомяк Буст (энергетик с киви), Черепаха Скуф (яблоко с фейхоа)",
+    "Angry Vape-2 Ultra": "Цена 449 ₽\nВкусы: Бобер Курва (мармелад с колой и лимоном), Богомол Лизун (ягодные леденцы), Варан Комод (клубничный джем), Волк АУФ (вишня с лимоном), Вомбат Батяня (виноградная газировка), Ворон Лут (груша с ананасом), Гадюка Мамба (персик малина), Геккон Пупырка (кислые конфеты), Ёж Кутёж (синяя малина), Жаба Анжела (грейпфрут с малиной), Кабан Анк (яблоко с малиной), Капибара Чилл (яблоко с киви), Крокодил Бревно (киви), Леопард Пятно (ананасовая газировка), Медведь Квадро (смородина с малиной и лимоном), Муравей Термит (яблоко), Носорог Лютый (ананас с яблоком), Ослик Лолкек (малиновый лимонад), Осьминог Ван Гог (гранатовый сок), Паук Меломан (малиновая газировка), Песец Байтер (смородиновый лимонад), Попугай Повтор (лимонный мармелад), Росомаха Маха (малиновый джем), Улитка ЖКХ (жвачка с виноградом), Хомяк Буст (энергетик с киви), Черепаха Скуф (яблоко с фейхоа)",
+    "SKALA Salt-2": "Цена 399 ₽\nВкусы: Эверест (черная смородина со льдом), Эйгер (энергетик со льдом), Эльбрус (клюква со льдом), Эль Мела (груша со льдом), Этна (мультифрукт со льдом)",
+    "SKALA Salt-2 Ultra": "Цена 399 ₽\nВкусы: Ай-Петри (тархун со льдом), Алтай (дыня со льдом), Анды (фейхоа со льдом), Арарат (крем-сода со льдом), Арлас (черника со льдом), Бен-Невис (шотландский лимонад со льдом), Броуд-Пик (ментол со льдом), Везувий (малина со льдом), Казбек (виноград со льдом), Камет (грейпфрут со льдом), Килиманджаро (ананас со льдом), Кинабалу (банан со льдом), Майон (кола со льдом), Макалу (киви со льдом), Маттерхорн (земляника со льдом), Монблан (вишня со льдом), Муана-Кеа (лесные ягоды со льдом), Наклс (кактус со льдом), Нанга Парбат (хвоя со льдом), Неблина (яблоко со льдом), Олимп (лимонад со льдом), Парнас (цитрусовый микс со льдом), Рашмор (клубника со льдом), Сноудон (персик со льдом), Тейде (лимон-лайм со льдом), Тянь-шань (манго со льдом), Ушба (личи со льдом), Фудзияма (ежевика со льдом), Фэруэтер (барбарис со льдом), Хамар-Дабанд (сибирский лимонад со льдом), Чогори (эрл грей со льдом), Эверест (черная смородина со льдом), Эйгер (энергетик со льдом), Эльбрус (клюква со льдом), Эль Мела (груша со льдом), Этна (мультифрукт со льдом)",
+    "Рик и Морти": "Цена 399 ₽\nВкусы: Алоэ зил, Апельсиновый кровоток, Ананас гуава, Грейпфрутовый Рубен, Кислый ананас, Клюква концерто, Ягодный глути, Арбуз жвачка, Тропическая птичья личность, Ягодный балтрамав, Кокосовый блим бам",
+    "Даблер": "Цена 349 ₽\nВкусы: Лимонад Буратино, Крем сода, Грейпфрут",
+    "Байкал": "Цена 399 ₽\nВкусы: Байкал, Кола можжевельник, Тархун",
+    "Вакка": "Цена 599 ₽\nВкусы: Ананас лёд, Манго лёд, Ванильное мороженое, Клубника личи, Арбуз лёд, Дыня лёд, Тархун, Банан лёд",
+    "Тойс": "Цена 499 ₽\nВкусы: Лесные ягоды, Фруктовая шипучка, Вишневый энергетик, Клюква лайм, Фруктовый скитлс, Ягодный энергетик, Вишневый ментос, Тропический бум, Скитлс",
+    "Грех самоубийца": "Цена 499 ₽\nВкусы: Кокос ананас, Апельсин грейпфрут, Спелая малина вишня",
+    "Наркоз": "Цена 499 ₽\nВкусы: Черничный джем, Гранат мультифрук кислый, Кислые мишки, Арбуз вишня, Медовая дыня, Маринда, Тост с малиновым",
+    "Чампан": "Цена 449 ₽\nВкусы: Шоколадный табак, Апельсиновый табак, Яблочный табак",
+    "Бруско (жидкости)": "Цена 399 ₽\nВкусы: Грейпфрут сок с ягодами, Клубничная ириска, Кактусовый лимонад, Кактусовый ананас, Абрикосовый джем с апельсином, Малиновый пончик, Фруктовое драже, Кокосовый десерт, Энергетик с манго, Бабл гам, Малиновый йогурт с манго",
+    "Монстер": "Цена 499 ₽\nВкусы: Манго маракуйя, Хвоя с лесными ягодами, Персик с бананом, Банан с дыней, Персик с манго, Клубника банан, Киви клубника, Дыня арбуз, Ананас личи, Вишня абрикос, Абрикос малина",
+    "Дюал": "Цена 499 ₽\nВкусы: Морозная дыня, Манго малина, Клубничное мороженое, Черника арбуз, Ледяное манго с апельсином, Кислый виноград с манго, Клюква лимон, Киви гуава",
+    "Индивидуал": "Цена 499 ₽\nВкусы: Жвачка виноград, Кола вишня, Лесные ягоды эвкалипт, Кислая жвачка яблоко, Пина колада, Малиновый лимонад, Энергетик черника",
+    "Плонг 10": "Цена 860 ₽\nВкусы: Алоэ виноград",
+    "Плонг 30": "Цена 899 ₽\nВкусы: Банан, Ледяной апельсин, Лимон апельсин, Голубика малина, Клюквенный морс, Вишня персик лимон, Виноград, Морозная вишня, Свежая мята",
+    "Соак": "Цена 819 ₽\nВкусы: Хурма макадамия, Нектраин, Арбузный смузи, Энергетик, Сладкая черешня, Виноград изабелла",
+    "Дичь": "Цена 799 ₽\nВкусы: Клубничное мороженое, Черный лям, Ржавая",
+    "Гэнг": "Цена 449 ₽\nВкусы: Ледяной тархун, Аромат персика слива, Апельсин клубника маракуйя клубника, Дыня маракуйя, Йогурт персик маракуйя, Фруктовый бабл гам, Земляничный бабл гам, Мятные ягоды хвоя, Малина яблоко смородина",
+    "Жидкость без никотина Pell": "Цена 799 ₽\nВкусы: Личи черника, Сакура виноград, Персиковый чай, Персик манго, Ананас банан, Клубника энергетик, Манго пирог, Персик виноград, Вишневый лимонад, Виноград персик, Ванильное мороженое, Тропическое манго, Зелёное яблоко, Персик киви",
+    "INFLAVE BUBBLE": "Цена 799 ₽\nВкусы: Ананас маракуйя, Ананас мята, Апельсин манго арбуз, Арбуз лайм, Арбузная жвачка, Арбузные леденцы, Булочка с корицей, Виноград алоэ, Виноград белый чай, Вишневая газировка, Дыня лимон, Дюшес, Жасмин малина, Жасмин персик, Зелёное яблоко арбуз, Зелёное яблоко манго, Карамельный ирис, Кислая вишня, Кислая маракуйя гуава, Кислая черная смородина, Кислый ананас, Кислый киви кактус, Кислый лайм лемонграсс, Кислый розовый лимонад, Кислый энергетик, Клубника вишня, Клубничное мороженое, Клюквенная жвачка, Клюквенная содовая, Коктейль Беллини, Кола, Лесная черника, Лимон мята, Лимонный пирог, Малина банан, Малина грейпфрут, Малина мята, Малиновый арбуз, Малиновый йогурт, Малиновый капкейк, Манго маракуйя, Манго мята, Мохито, Мятная жвачка, Персиковый чай, Пикантный персик лайм, Свежая ежевика, Синяя эйфория, Сладкий миндаль, Фейхоа, Черная мята, Черная смородина, Черника малина миндаль, Черничная сахарная вата, Шарлотка, Энергетик черная смородина, Яблочные мармеладки, Ягодный микс",
+    "INFLAVE BUBBLE Strong": "Цена 799 ₽\nВкусы: Ананас маракуйя, Виноград алоэ, Вишневая газировка, Вишневая мята, Жасмин малина, Зеленое яблоко арбуз, Кислая черная смородина, Кислый ананас, Лесная черника, Малиновый арбуз, Мохито, Нежный грейпфрут, Свежая ежевика, Сочная малина, Ягодный микс",
+    "INFLAVE LOONA ELIXIR": "Цена 799 ₽\nВкусы: Ананасовая прохлада, Арбузная жвачка",
+    "HUSKY IMPORT FAKE": "Цена 799 ₽\nВкусы: Ultra Strong Flow Sea, Ultra Strong Toxic Blue",
+    "HUSKY SALT MALAYSIAN SERIES": "Цена 799 ₽\nВкусы: Big Ball (Лед. микс арбуза, дыни, клубники), Blood Boy (Австралийский сладкий манго), Dark Flesh (Ледяной микс черники и гуавы), Gum Wolf (Арбузная жвачка с ментолом), Jungle Hunter (Манго и цитрус), Lemon Flock (Лимон апельсин холодок), Miami Snow (Ананас личи банан), Red Warg (Клубнично-малиновый смузи), Shake Pears (Персик груша личи), Sour Beast (Киви клубника мята), Tropic Hunter (Ананас дыня манго), Wolfberry (Волчья ягода), Yellow King (Дыни алоэ), Yogi Doggy (Йогурт персик клубника), Berserk (Лесные ягоды)",
+    "HUSKY SALT WHITE 3xICE": "Цена 799 ₽\nВкусы: Buzzz, Chew Peak, Cold Passion, Fangerine, Mint Wind, Pataya Head, Pink Lemonade, Snow Sorbet, Steep Slope, Sweet Vale",
+    "HUSKY SALT double ICE": "Цена 799 ₽\nВкусы: Animal Jam (Лесные ягоды и джем), Arctic Strike (Манго), Blue Lemonade (Черничный лимонад), Chilly Kiwi (Киви), Explosive Bait (Гранат), Frosty Palm (Тропические фрукты), North Sweet (Дыня), Siberian Black (Малина ежевика), Spark Day (Газировка виноград манго), Sweet Dream (Конфеты черника лимон клубника), Tasty Splash (Сок вишни и яблока), Tropic Cream (Сливочное мороженое лимон ананас), Tropic Dew (Пина колада), Winter River (Кола)",
+    "HUSKY SALT strong double ICE": "Цена 799 ₽\nВкусы: Animal Jam, Arctic Strike, Blue Lemonade, Chilly Kiwi, Explosive Bait, Frosty Palm, North Sweet, Siberian Black, Spark Day, Sweet Dream, Tasty Splash, Tropic Cream, Tropic Dew, Winter River",
+    "HUSKY SALT strong WHITE 3xICE": "Цена 799 ₽\nВкусы: Buzzz, Chew Peak, Cold Passion, Fangerine, Mint Wind, Pataya Head, Pink Lemonade, Snow Sorbet, Steep Slope, Sweet Vale, Sweet Vale (Личи конфета)",
+    "HOTSPOT ACID": "Цена 389 ₽\nВкусы: Кислая брусника, Кислая красная смородина, Кислая маракуйя, Кислое киви, Кислый ананас, Кислый барбарис",
+    "HOTSPOT DOT": "Цена 389 ₽\nВкусы: Банан лайм, Манго мандарин",
+    "HOTSPOT FUEL MORPH": "Цена 389 ₽\nВкусы: Ежевика клюква бергамот, Мангостин лимон лесные ягоды, Мятный тархун красный апельсин",
+    "HOTSPOT FUEL UP": "Цена 389 ₽\nВкусы: Ultra Гуава Морошка, Ultra Тархун Дыня Помело, Грейпфрут малина виноград, Гуава морошка, Зефир чёрная смородина кокос, Клюква киви, Крыжовник барбарис, Лимон маракуйя лемонграсс, Манго банан ментол, Тархун дыня помело, Брусника лимон, Киви помело, Манго персик, Яблоко груша",
+    "HOTSPOT HANGANG": "Цена 389 ₽\nВкусы: Ultra Black Tea Peach Jasmin, Ultra Cheesecake Pineapple Lemongrass, Ultra Cola Ginger Lemon, Ultra Yogurt Blueberry Lavender, Black Tea Peach Jasmin, Cheesecake Pineapple Lemongrass, Cola Ginger Lemon, Yogurt Blueberry Lavender",
+    "HOTSPOT ICE": "Цена 389 ₽\nВкусы: Ultra Лимонад киви огурец, Жвачка ананас, Жвачка манго, Йогурт персик, Йогурт черника банан, Кола, Лимонад киви огурец, Мохито, Энергетик лайм",
+    "HOTSPOT SHOT": "Цена 389 ₽\nВкусы: Banana Coconut, Fresh Mango, Grape Apple, Pink Grapefruit, Ripe Melon, Strawberry Lychee, Sweet Green Mint, Tropical Pineapple, Ultra Banana Coconut, Ultra Black Currant, Ultra Fresh Mango, Ultra Grape Apple, Ultra Pink Grapefruit, Ultra Ripe Melon, Ultra Strawberry Lychee, Ultra Sweet Green Mint",
+    "Podonki PODGON HARD": "Цена 399 ₽\n Вкусы: Ананас Манго (30 мл); Апельсин (30 мл); Брусника в Сахаре (30 мл); Виноград Мята (30 мл); Виноградный Холлс (30 мл); Грейпфрутовый Лимонад (30 мл); Дыня Банан (30 мл); Ежевичный Лимонад (30 мл); Жвачка Черника Мята (30 мл); Зелёное Манго (30 мл); Земляничная Конфета (30 мл); Кисло-Сладкий Киви (30 мл); Клюква Брусника (30 мл); Кокос Малина (30 мл); Лимонные Черви (30 мл); Малина Гранат (30 мл); Малиновая Конфета (30 мл); Малиновый Лимонад (30 мл); Мультифрукт (30 мл); Персиковый Йогурт (30 мл); Смородина Малина (30 мл); Смородина Холлс (30 мл); Тропические Фрукты (30 мл); Черничная Конфета (30 мл); Яблоко Вишня (30 мл).",
+    "Siberia x-treamely red":"Цена 549 ₽",
+    "Siberia currant strong":"Цена 549 ₽",
+    "Siberia extremely strong":"Цена 549 ₽",
+    "Dzen mint":"Цена 549 ₽",
+    "Dzen menthol":"Цена 549 ₽",
+};
+window.CATEGORIES = [
+    {
+        "id": 1,
+        "title": "Электронные сигареты",
+        "items": [
+            "Lost Mary 10", "Lost Mary 12", "Lost Mary 16", "Lost Mary 20 Pro", "Lost Mary Mixer",
+            "Lost Mary 30 MO", "Lost Mary 30 Puff ball", "Lost Mary 25 OS", "Lost Mary 5", "Lost Mary 5 MO",
+            "Lost Mary 4", "Hqd 10", "Hqd 12", "Hqd 7 Titan", "Inflave Flex", "OMEGA 10000", "ONYX STRONG 18000",
+            "Flonq Ultra 20000", "Plonq Alpha 600", "Plonq Max 6000", "VOZOL 10000", "VOZOL 20000", "VOZOL 25000",
+            "VOZOL 46000", "Plonq Max Pro 10000", "Plonq Max S 8000", "Plonq Plus 1500", "Plonq Plus Pro 4000",
+            "Plonq Ultra 12000", "Roqy L 20000", "Plonq ROQY M 10000", "Waka 41000", "Waka FT 38000", "Waka DM 30000",
+            "Waka soPRO 20000", "Waka 10000", "Plonq Instabar 5", "Plonq Instabar 10", "Puffmi 20 Tank", "Puffmi 16 Tank",
+            "Puffmi 20 PURE", "Mary OS 12", "X Link Device", "X Link Картридж", "Lost 10 набор", "Lost Mary MO 20",
+            "Lost Mary MO 30", "Lost Mary PA 30", "Lost Vape Rebar", "Aspark SP 26", "Lost Vape 50 Orion Bar", "Beer 10",
+            "Elfbar GH23000", "Elfbar Booster", "Puffme DURA 9000", "Puffme DURA 18000", "GANG XBOX 8000",
+            "Gang Force 10000", "Gang Lux 12000", "Gang Immortal 16000", "Gang Arctic 20000", "Gang Armor 25000",
+            "ICEBERG XXL", "HQD HIT", "HQD ULTIMA PRO", "HQD GLAZE", "HQD NEO", "HQD CUVIE X", "CLICK PLUS 30000",
+            "HQD 25000", "HQD 9", "HQD 5000", "HQD CLICK 5500", "HQD 5500 картридж", "Моранди Альфа 40000", "Inflave 8",
+            "Inflave mini", "Inflave 2200", "Inflave Zero 2200", "Geek Bar Pulse X 25000", "Pafos 20000",
+            "Tyson Heavy Weight 7000", "UDN X 13000", "UDN 12000", "Husky Air Max 2500", "Husky 15000", "Husky 18000",
+            "Geekbar 5000", "Geekbar 800", "Viento 6000", "Viento 15000", "Boss 16000", "Boss 15000", "Fummo view 22000",
+            "Fummo 7500", "Fummo 9000", "Moji Ultra 16000", "Bugatti 7000", "Force 10000", "Force 6000", "Force 5000",
+            "Cnpt 6000", "Cnpt 14000", "Cnpt 2000", "Podonki 7000", "Podonki 6000", "Angry Vape 10000"
+        ],
+    },
+    {
+        "id": 2,
+        "title": "Устройства и картриджи",
+        "items": [
+            "Plonq Meta Lite", "Картридж нез.", "Картридж зап.", "Hid go Vape", "Oxva Nexlim", "Oxva Xlim Sq Pro 2",
+            "Oxva Xlim Se", "Oxva Xlim Go", "Brusko Minican 3", "Brusko Minican 4", "Brusko Minican 5", "Vaporesso x ros",
+            "Voopo", "Geekvape h 45", "Geekvape h45 classic", "Lost Vape Ursa Nano", "Lost Vape Ursa Nano Pod Kit",
+            "Lost Vape Ursa Baby", "Lost Vape Thelma Elite", "Lost Vape Thelma Elite 40", "Lost Vape Ursa Epoch"
+        ],
+    },
+    {
+        "id": 3,
+        "title": "Картриджи в ассортименте",
+        "items": [
+            "Картриджи"  
+        ],
+    },
+    {
+        "id": 4,
+        "title": "Табак жевательный",
+        "items": [
+            "Табак жевательный", "Siberia x-treamely red","Siberia currant strong","Siberia extremely strong", "Dzen mint", "Dzen menthol"
+        ],
+    },
+    {
+        "id": 5,
+        "title": "Табак и всё для кальяна",
+        "items": [
+            "Must Have Undercoal", "Табак для кальяна НАШ", "Brusko", "Black Burn Табак",
+            "Табак для кальяна Дарксайд Шот", "Табак для кальяна Дарксайд Кор A",
+            "Табак для кальяна Дарксайд Экспириенс", "Табаки Арабские в ассортименте",
+            "Seven Star Кальян", "Кальян AMY", "Кальян маленький", "Кальян средний",
+            "Чаша для кальяна", "Щипцы", "Уголь", "Трубки для курения", "Колбы", "Табаки для самокруток",
+            "Фильтры", "Машинка", "Гриндер малый", "Гриндер большой"
+        ],
+    },
+    {
+        "id": 6,
+        "title": "Жидкости",
+        "items": [
+            "Fummo AQUA", "Fummo AQUA HARD", "Fummo AQUA ICE", "Fummo AQUA SOUR", "Lost Mary Liq", "Angry Vape 2",
+            "Angry Vape-2 Ultra", "SKALA Salt-2", "SKALA Salt-2 Ultra", "Рик и Морти", "Даблер", "Байкал", "Вакка",
+            "Тойс", "Грех самоубийца", "Наркоз", "Чампан", "Бруско (жидкости)", "Монстер", "Дюал", "Индивидуал",
+            "Плонг 10", "Плонг 30", "Соак", "Дичь", "Гэнг", "Жидкость без никотина Pell", "INFLAVE BUBBLE",
+            "INFLAVE BUBBLE Strong", "INFLAVE LOONA ELIXIR", "HUSKY IMPORT FAKE", "HUSKY SALT MALAYSIAN SERIES",
+            "HUSKY SALT WHITE 3xICE", "HUSKY SALT double ICE", "HUSKY SALT strong double ICE",
+            "HUSKY SALT strong WHITE 3xICE", "HOTSPOT ACID", "HOTSPOT DOT", "HOTSPOT FUEL MORPH", "HOTSPOT FUEL UP",
+            "HOTSPOT HANGANG", "HOTSPOT ICE", "HOTSPOT SHOT", "Podonki PODGON HARD"
+        ],
+    },
+];
+</script>
+
+<script>
+  (function(){
+  window.IMAGES = Object.assign({}, window.IMAGES||{}, {
+    "Lost Mary 10": "https://avatars.mds.yandex.net/i?id=c55e59ab1f94feeea9cea5c799b25bf5_l-4611905-images-thumbs&n=13",
+    "Lost Mary 12": "https://avatars.mds.yandex.net/i?id=0f71a1683ecfdce680d5e34bb73eb3f0_l-5286572-images-thumbs&n=13",
+    "Lost Mary 16": "https://avatars.mds.yandex.net/i?id=fb5e2b3fb7bd3b73c42996464549cd0b6b59212b-4119571-images-thumbs&n=13",
+    "Lost Mary 20 Pro": "https://avatars.mds.yandex.net/i?id=5f2c832ef78b05404bca79af12ab7a8c68d5db8f-10803926-images-thumbs&n=13",
+    "Lost Mary Mixer": "https://avatars.mds.yandex.net/i?id=91fee3d1e645756432035b8a447437d876840da6-12527814-images-thumbs&n=13",
+    "Lost Mary 30 MO": "https://driptip.ru/wa-data/public/shop/products/15/55/35515/images/40993/21609_1750333161.970.jpg",
+    "Lost Mary 30 Puff ball": "https://static.insales-cdn.com/images/products/1/8097/2222735265/Горная_мята.jpg",
+    "Lost Mary 25 OS": "https://avatars.mds.yandex.net/i?id=c5be8ddf914c0b3a350e64df8d7de919fa25f6d2-5103223-images-thumbs&n=13",
+    "Lost Mary 5": "https://avatars.mds.yandex.net/i?id=5bbff1969fbc555ccfc0677bac097ce8a652eceb-10310451-images-thumbs&n=13",
+    "Lost Mary 5 MO": "https://avatars.mds.yandex.net/i?id=a49fc414b1ed68bd93210937c778787d6699ee92-8754238-images-thumbs&n=13",
+    "Lost Mary 4": "https://vapeluxe.ru/wp-content/uploads/2024/03/LOST-MARY-4000-BLUE-COTTON-CANDY-96676478.jpg",
+    "Hqd 10": "https://avatars.mds.yandex.net/i?id=ae0c71bbcd9484d4d42e55c73c2c35a9_l-5887817-images-thumbs&n=13",
+    "Hqd 12": "https://avatars.mds.yandex.net/i?id=6c5b83125c16146b97be02603776b8c7640c8c97-12322312-images-thumbs&n=13",
+    "Hqd 7 Titan": "https://avatars.mds.yandex.net/i?id=24f73fe0434692cd24e1f79bc2953efd77c26f75-5895977-images-thumbs&n=13",
+    "Inflave Flex": "https://avatars.mds.yandex.net/i?id=19d912d671b0fcbb1d7780e35f115a2a230f59fc-4825721-images-thumbs&n=13",
+    "OMEGA 10000": "https://avatars.mds.yandex.net/i?id=f21b96de38551f2e34d4820749a0f50466778c5a-5277129-images-thumbs&n=13",
+    "ONYX STRONG 18000": "https://avatars.mds.yandex.net/i?id=d8747667c6238640843ea1c9ff59c74fecfb7431-16503599-images-thumbs&n=13",
+    "Flonq Ultra 20000": "https://avatars.mds.yandex.net/i?id=55c26ead54f1b727bddbaa5c228f0bc56a2822da-16308086-images-thumbs&n=13",
+    "Plonq Alpha 600": "https://www.club-tobacco.ru/upload/iblock/aae/yp3sxcxvcm8mjgw205iv8axel4yqgqms.jpg",
+    "Plonq Max 6000": "https://avatars.mds.yandex.net/i?id=fdbdfb1c337876d8abe6be6b4c0ddf4d04c5a22b-4359636-images-thumbs&n=13",
+    "VOZOL 10000": "https://avatars.mds.yandex.net/i?id=9c5981f341a8a462c216ca03653d2d2bb8295fe5-4551157-images-thumbs&n=13",
+    "VOZOL 20000": "https://static.insales-cdn.com/images/products/1/3634/874106418/VOZOL_Gear_20000_-_Вишнёвый_лимонад.jpg",
+    "VOZOL 25000": "https://avatars.mds.yandex.net/i?id=05adcd56f41b514945146410d58fc41849d88b08-4080622-images-thumbs&n=13",
+    "VOZOL 46000": "https://chillvape.shop/upload/resize_cache/iblock/c75/300_300_0/7ncqs8lexzl2zwecca9wef4o2m0u9krm.png",
+    "Plonq Max Pro 10000": "https://avatars.mds.yandex.net/i?id=a2692e603a72b470c04d33a6a6d2bcb23efd9c4e-16116712-images-thumbs&n=13",
+    "Plonq Max S 8000": "https://avatars.mds.yandex.net/i?id=49880f7c094275794748cc17954b3679d608d81b-13097247-images-thumbs&n=13",
+    "Plonq Plus 1500": "https://avatars.mds.yandex.net/i?id=4b057000bcec2d311fd94b0eae5dab4447521220-12155387-images-thumbs&n=13",
+    "Plonq Plus Pro 4000": "https://avatars.mds.yandex.net/i?id=06e73e858dcd8ab9a4193ca5e538149b8f564490-12475824-images-thumbs&n=13",
+    "Plonq Ultra 12000": "https://avatars.mds.yandex.net/i?id=e0eb897cdc5a96f2c8360b2fbda94d967404a776-16875824-images-thumbs&n=13",
+    "Roqy L 20000": "https://avatars.mds.yandex.net/i?id=0c5a26666e592762f7ff7dade10d426463a3e939-4239614-images-thumbs&n=13",
+    "Plonq ROQY M 10000": "https://avatars.mds.yandex.net/i?id=cbec98a26d1c42f6ad500df3fabcb339219d9f6a-5859160-images-thumbs&n=13",
+    "Waka 41000": "https://tobolsk.indi-shop.ru/image/cache/catalog/foto-tovarov/vape/odnorazovie/waka-41000/grape-candy-menthol-mix-800x800.jpg?1734429532",
+    "Waka FT 38000": "https://nosmoke.moscow/image/cache/catalog/imgs/waka-blast-38000/waka-blast-38000-mango-vanil-miks1-1200x800.png",
+    "Waka DM 30000": "https://shop.kalyancenter.com/image/cache/catalog/2021/947975729_t_ЭС-WAKA-JUPITER-DM-30000-800x800.jpg",
+    "Waka soPRO 20000": "https://static.insales-cdn.com/r/SDMnhCDY5ZQ/rs:fit:1000:0:1/q:100/plain/images/products/1/1110/877249622/киви_маракуйя_гуава.jpg@jpg",
+    "Waka 10000": "https://tabacoff.ru/user_files/eshopimage/75tabak/huge/94625982.jpg",
+    "Plonq Instabar 5": "https://avatars.mds.yandex.net/i?id=edcf019a28afae268d079177adc0de18611dedcc-5876635-images-thumbs&n=13",
+    "Plonq Instabar 10": "https://avatars.mds.yandex.net/i?id=0ac60672dbb5a5ab29fd82b13466c3a7391be52b-4592024-images-thumbs&n=13",
+    "Puffmi 20 Tank": "https://avatars.mds.yandex.net/i?id=fd45475f576352afcb5d07167e1be92ca4e7f0df-12305303-images-thumbs&n=13",
+    "Puffmi 16 Tank": "https://avatars.mds.yandex.net/i?id=44019b258e7ee02fc72217f663ce37498748d484-15153803-images-thumbs&n=13",
+    "Puffmi 20 PURE": "https://avatars.mds.yandex.net/i?id=2770ce3d192b0b198dbeed0d84c0ccbb900a3c9e-4581831-images-thumbs&n=13",
+    "Mary OS 12": "https://avatars.mds.yandex.net/i?id=9381794ddb3b477cac4150bef4acaa49fbebba33-16406395-images-thumbs&n=13",
+    "X Link Device": "https://avatars.mds.yandex.net/i?id=563e936721fbaf61ac69cff670bfebaa39fe693d-4876323-images-thumbs&n=13",
+    "X Link Картридж": "https://nosmoke.moscow/image/cache/catalog/imgs/lost-mary-x-link-20000-s-kartridzhem/kartridzh-lost-mary-x-link-ice-ananas-guava-800x800.png",
+    "Lost 10 набор": "https://nosmoke.moscow/image/cache/catalog/imgs/lost-mary-x-link-20000-s-kartridzhem/nabor-lost-mary-x-link-20000-s-kartridzhem-zhasmin-malina-800x800.png",
+    "Lost Mary MO 20": "https://avatars.mds.yandex.net/i?id=81e8035ec4ea74252da4a87afb04739893de7d3b-11490366-images-thumbs&n=13",
+    "Lost Mary MO 30": "https://avatars.mds.yandex.net/i?id=39e6a203c382012cd5dbcad74143941779cfd095-5283596-images-thumbs&n=13",
+    "Lost Mary PA 30": "https://stariyoskol.vapehook.ru/wa-data/public/shop/products/77/33/13377/images/2983/image.970.png",
+    "Lost Vape Rebar": "https://avatars.mds.yandex.net/i?id=bf857448cd4f2174128f7a9b24991e17d4dc0807-16344022-images-thumbs&n=13",
+    "Aspark SP 26": "https://avatars.mds.yandex.net/i?id=c4693d2bcb9cf395761de9f162bcad4b0e9e7d5f-5887217-images-thumbs&n=13",
+    "Lost Vape 50 Orion Bar": "https://avatars.mds.yandex.net/i?id=11341a46f151aad9512ab4c1bbe183cc19735e3a-5601751-images-thumbs&n=13",
+    "Beer 10": "https://avatars.mds.yandex.net/i?id=459f75ef906b7390d5a3a56d36ef0e855ecb2e1c-12636876-images-thumbs&n=13",
+    "Elfbar GH23000": "https://avatars.mds.yandex.net/i?id=26446eb21f167782ce862a6bb5a198d096ccbb04-5495733-images-thumbs&n=13",
+    "Elfbar Booster": "https://avatars.mds.yandex.net/i?id=20602062e934414ef4940f4e57bf0c6ff9daf577-5248842-images-thumbs&n=13",
+    "Puffme DURA 9000": "https://avatars.mds.yandex.net/i?id=e3136aa029d9f8bb3935e3ca16d4b1817a53a69d-10636720-images-thumbs&n=13",
+    "Puffme DURA 18000": "https://avatars.mds.yandex.net/i?id=7bf94f47524f87c71dc720cc63b93e58996a2c83-5226897-images-thumbs&n=13",
+    "GANG XBOX 8000": "https://avatars.mds.yandex.net/i?id=95c7ad57e33e92941537308482eb5d427d8d651d-5232624-images-thumbs&n=13",
+    "Gang Force 10000": "https://avatars.mds.yandex.net/i?id=144aadc8bfa5e3a362d85b711a6739a4_l-5299744-images-thumbs&n=13",
+    "Gang Lux 12000": "https://avatars.mds.yandex.net/i?id=039973229d5185eb6a8d8e9dee0953f2c00c6a3e-3727375-images-thumbs&n=13",
+    "Gang Immortal 16000": "https://avatars.mds.yandex.net/i?id=d5648add62a59c73d1ce5ff2089a8220a401c48c-3526614-images-thumbs&n=13",
+    "Gang Arctic 20000": "https://avatars.mds.yandex.net/i?id=dcf8bab38dc18722d3ab7b7d0fbd488c18a5dd65-5241446-images-thumbs&n=13",
+    "Gang Armor 25000": "https://avatars.mds.yandex.net/i?id=c176ce9b8b791b8d4fa65ae7ae63d9843f9e7d2d-5435996-images-thumbs&n=13",
+    "ICEBERG XXL": "https://avatars.mds.yandex.net/i?id=f75a626c4fac0fd0f94aed2592f59cd233d40db2-5221515-images-thumbs&n=13",
+    "HQD HIT": "https://avatars.mds.yandex.net/i?id=4cd2ef3bacd36e5c315c0b7f48003f6d68702c2b-8567894-images-thumbs&n=13",
+    "HQD ULTIMA PRO": "https://spbsmoke.ru/image/cache/catalog/demo/syncms/bWxNA3dsg0Wn-9mCB3W1W0_0-1000x1000.jpg",
+    "HQD GLAZE": "https://avatars.mds.yandex.net/i?id=5dad2594056ec127ca5fe6495b6d244a0106a7f6-16452479-images-thumbs&n=13",
+    "HQD NEO": "https://avatars.mds.yandex.net/i?id=c58b66462ab204f03f72e1d93b1343764a8c060d-16712412-images-thumbs&n=13",
+    "HQD CUVIE X": "https://avatars.mds.yandex.net/i?id=d4c5e32699bb7c17b22020922752604ff0ac610e-16411034-images-thumbs&n=13",
+    "CLICK PLUS 30000": "https://avatars.mds.yandex.net/i?id=6f0f5967e92e3590e2ed37020e26fd7adcf0bf30-5330388-images-thumbs&n=13",
+    "HQD 25000": "https://avatars.mds.yandex.net/i?id=094237188fd005e9d97532e8b3e21633cbb8520b-5879061-images-thumbs&n=13",
+    "HQD 9": "https://avatars.mds.yandex.net/i?id=681167fe4618f25ed16fad2db6636c366280539a-5192531-images-thumbs&n=13",
+    "HQD 5000": "https://avatars.mds.yandex.net/i?id=a226cc8809f575a7cc3e760b6446eb1aa88ff4a8-16469413-images-thumbs&n=13",
+    "HQD CLICK 5500": "https://avatars.mds.yandex.net/i?id=d7d9ea06712e814f114ccce8d7692650bcc819d1-5234332-images-thumbs&n=13",
+    "HQD 5500 картридж": "https://www.club-tobacco.ru/upload/iblock/f92/tmt3f9gmwc6k3w1nqbpoxu9vf94ec6ag.webp",
+    "Моранди Альфа 40000": "https://good-vape.ru/upload/iblock/d88/jq3ocgplmlrma86xpst3mi9mhoeg3g9y.webp",
+    "Inflave 8": "https://avatars.mds.yandex.net/i?id=86c9543bd7654cf6ffddddb40366b17d06fc3777-4286590-images-thumbs&n=13",
+    "Inflave mini": "https://avatars.mds.yandex.net/i?id=88d3e6d4da60776ca489263ed978b2103cc6a820-12385820-images-thumbs&n=13",
+    "Inflave 2200": "https://avatars.mds.yandex.net/i?id=945bd6e1477f5d037776e94693e0b34b7a674075-10637828-images-thumbs&n=13",
+    "Inflave Zero 2200": "https://avatars.mds.yandex.net/i?id=cfd4a151293c221f68dfa7f9d86f91bbb250eacd-9380132-images-thumbs&n=13",
+    "Geek Bar Pulse X 25000": "https://saintsmoke.ru/pictures/product/middle/10417_middle.png",
+    "Pafos 20000": "https://avatars.mds.yandex.net/i?id=9112be2c01c65a7b54b7c6a4614920c7d53eb701-4902117-images-thumbs&n=13",
+    "Tyson Heavy Weight 7000": "https://avatars.mds.yandex.net/i?id=b5f81d0fae64d5ac177832f8b94980cbaa674ece-4662446-images-thumbs&n=13",
+    "UDN X 13000": "https://avatars.mds.yandex.net/i?id=dacd3be65f639554f7958c2cb6368c8c95eb479d-5292558-images-thumbs&n=13",
+    "UDN 12000": "https://avatars.mds.yandex.net/i?id=19c10758c8dae899c759d3a5d9c923dc0080f56b-4370007-images-thumbs&n=13",
+    "Husky Air Max 2500": "https://avatars.mds.yandex.net/i?id=88dc545788134576d4532bfeaf8c00b384d37982-16473773-images-thumbs&n=13",
+    "Husky 15000": "https://avatars.mds.yandex.net/i?id=e694f10ecfd60a400a716660dc19c410fb402cd4-12994680-images-thumbs&n=13",
+    "Husky 18000": "https://avatars.mds.yandex.net/i?id=b5f49cd4c9502a7f463835baee9aaa8dc03856d6-7947996-images-thumbs&n=13",
+    "Geekbar 5000": "https://vapehousecrimea.ru/files/resized/products/screenshot_13_15.700x800.png",
+    "Geekbar 800": "https://avatars.mds.yandex.net/i?id=ea32372d8ce24d23fc38baf9fbf1f3e1d03a1910-16293445-images-thumbs&n=13",
+    "Viento 6000": "https://севастопольскийрынок.рф/wp-content/uploads/2024/05/elektronka-viento-vt-6000-mango-6000-tyag-800x800-1.jpg",
+    "Viento 15000": "https://smoke1.ru/pictures/product/middle/13690_middle.jpeg",
+    "Boss 16000": "https://smoke1.ru/pictures/product/middle/13923_middle.jpeg",
+    "Boss 15000": "https://smoke1.ru/pictures/product/middle/13850_middle.jpeg",
+    "Fummo view 22000": "https://avatars.mds.yandex.net/i?id=3a8ef4d47cf1a272d4d88d2a04bed5bd_l-4260084-images-thumbs&n=13",
+    "Fummo 7500": "https://www.club-tobacco.ru/upload/iblock/0d0/yt6wgmghm68i2fi2wo3atlkklskxjlp1.png",
+    "Fummo 9000": "https://севастопольскийрынок.рф/wp-content/uploads/2024/11/elektronka-fummo-ace-9000-panna-kotta-9000-tyag-800x800-1.jpg",
+    "Moji Ultra 16000": "https://avatars.mds.yandex.net/i?id=fe7a1c3b43a1bdc5f3b7e321ea4a513a_l-5873252-images-thumbs&n=13",
+    "Bugatti 7000": "https://avatars.mds.yandex.net/i?id=2cc7039041a95d623c8bdac9f9c9d524491a45b5-4409557-images-thumbs&n=13",
+    "Force 10000": "https://avatars.mds.yandex.net/i?id=6af67291f9d9364697340c05b8f246e28a379d90-13202504-images-thumbs&n=13",
+    "Force 6000": "https://monsmoke.ru/upload/iblock/625/625e3083136084c38cecd906da2c6a5f.jpg",
+    "Force 5000": "https://klin.monsmoke.ru/upload/iblock/78f/78f863744b407f195e7ebd9b9bfd88c6.jpg",
+    "Cnpt 6000": "https://avatars.mds.yandex.net/i?id=ab1f6f7364f5c5e842e60176f3443f44de0f6798-16365022-images-thumbs&n=13",
+    "Cnpt 14000": "https://tabacco-ekb.ru/images/virtuemart/product/cvtrdlytg.jpg",
+    "Cnpt 2000": "https://avatars.mds.yandex.net/i?id=751ff627f890d2145f0e9e93967a7e3f287d7f54-4809531-images-thumbs&n=13",
+    "Podonki 7000": "https://avatars.mds.yandex.net/i?id=dcf02f2535a6bb9feaddfc729000efd824335e95-12752555-images-thumbs&n=13",
+    "Podonki 6000": "https://tobolsk.indi-shop.ru/image/cache/catalog/foto-tovarov/vape/odnorazovie/podonki-malasian-6000/pm-6000-iced-grape-1200x630.jpg?1697653191",
+    "Angry Vape 10000": "https://avatars.mds.yandex.net/i?id=3d65a7165de9729ff73185002c9ed3ec18aad3ab-12612451-images-thumbs&n=13",
+    "Plonq Meta Lite": "https://avatars.mds.yandex.net/i?id=9e3f92d44d01ab3251bb26019f2c99bcdc04c796-5378989-images-thumbs&n=13",
+    "Картридж нез.": "https://avatars.mds.yandex.net/i?id=bfe822ffe99d722f4a55762825f9b5eeeb222214-5309749-images-thumbs&n=13",
+    "Картридж зап.": "https://static.insales-cdn.com/images/products/1/1708/1013286572/large_M4_big.png",
+    "Hid go Vape": "https://i2022.otzovik.com/2022/11/24/14030523/img/2176170_79771699.jpeg",
+    "Oxva Nexlim": "https://avatars.mds.yandex.net/i?id=e19032a463889469b967b380962237e93cc182c9-5235412-images-thumbs&n=13",
+    "Oxva Xlim Sq Pro 2": "https://avatars.mds.yandex.net/i?id=67eae83b437f1c3db5fd4c56552c6082232fef73-5134185-images-thumbs&n=13",
+    "Oxva Xlim Se": "https://avatars.mds.yandex.net/i?id=a93bff713269d88b47ed24694328023538a7588c-3979407-images-thumbs&n=13",
+    "Oxva Xlim Go": "https://avatars.mds.yandex.net/i?id=e6cb9db800abafc1bd45a555c3921b670632b200-5229243-images-thumbs&n=13",
+    "Brusko Minican 3": "https://avatars.mds.yandex.net/get-goods_pic/16048364/hatbcc4c8648fe648287cca78a585b724b4/600x600",
+    "Brusko Minican 4": "https://avatars.mds.yandex.net/i?id=aecdd965df07891af2d0e8118577d9a039d9083e-5235306-images-thumbs&n=13",
+    "Brusko Minican 5": "https://avatars.mds.yandex.net/i?id=45eff03c86b0133786fc1f4d4cda7e437f2d37b7-4964301-images-thumbs&n=13",
+    "Vaporesso x ros": "https://avatars.mds.yandex.net/i?id=131338c2596e81ec7958a607673a3ba424be61da-15408539-images-thumbs&n=13",
+    "Voopo": "https://avatars.mds.yandex.net/i?id=15834c424580ff42d76f853e1f10b48cb362fa74-16290826-images-thumbs&n=13",
+    "Geekvape h 45": "https://avatars.mds.yandex.net/i?id=22a11dd3d61d874ccdad94aa75353ab8c23a96cc-5132099-images-thumbs&n=13",
+    "Geekvape h45 classic": "https://avatars.mds.yandex.net/i?id=05b814838b510458f76bef389c5ce6650937fce7-16496400-images-thumbs&n=13",
+    "Lost Vape Ursa Nano": "https://avatars.mds.yandex.net/i?id=afc8e57e07449541492eee6f363d279ade886d87-10490937-images-thumbs&n=13",
+    "Lost Vape Ursa Nano Pod Kit": "https://avatars.mds.yandex.net/i?id=9b4fec2e07eacf93dc742152e8a3fe57d1b68432-5363169-images-thumbs&n=13",
+    "Lost Vape Ursa Baby": "https://avatars.mds.yandex.net/i?id=5058b847a953e06f78c4253d12f8c6a01e3df25a-2399446-images-thumbs&n=13",
+    "Lost Vape Thelma Elite": "https://avatars.mds.yandex.net/i?id=2a0ae77c7ebcb72ca3ad47a072841235ce39260b-12515389-images-thumbs&n=13",
+    "Lost Vape Thelma Elite 40": "https://avatars.mds.yandex.net/i?id=8f147afdf2deacfaf6fb3e7a8ff7e208de542176-8186163-images-thumbs&n=13",
+    "Lost Vape Ursa Epoch": "https://avatars.mds.yandex.net/i?id=89e1345f2d47dade03c3bef244fb841c6a48bcf0-10233206-images-thumbs&n=13",
+    "Картриджи": "https://avatars.mds.yandex.net/i?id=365c5781b9ca6ad6924f87fe487a9db9073d4a1b-10471435-images-thumbs&n=13",
+    "Табак жевательный": "https://avatars.mds.yandex.net/i?id=5441e6b649846b3d4641dac637b9cb1dc2f2656f-16457415-images-thumbs&n=13",
+    "Siberia x-treamely red": "https://avatars.mds.yandex.net/i?id=2017efffecd456ea5b1b08dacd374ee04b3b7252-12527814-images-thumbs&n=13",
+    "Siberia currant strong": "https://avatars.mds.yandex.net/i?id=2e793bc47b5a3016ad8faeac73e96c403d734a34-10638416-images-thumbs&n=13",
+    "Siberia extremely strong": "https://avatars.mds.yandex.net/i?id=5032692a88370beabebee0c03366acd6d43c9588-16875824-images-thumbs&n=13",
+    "Dzen mint": "https://avatars.mds.yandex.net/i?id=d00a36390023f1339f207237534c6faee195d0dc-9598634-images-thumbs&n=13",
+    "Dzen menthol": "https://avatars.mds.yandex.net/i?id=1814e97b72dadc8009847242f0ef7f722c846c73-3563775-images-thumbs&n=13",
+    "Must Have Undercoal": "https://avatars.mds.yandex.net/i?id=b0ca34c2c1f2f9dbef1131664d982bd3cdb71493-16236323-images-thumbs&n=13",
+    "Табак для кальяна НАШ": "https://avatars.mds.yandex.net/i?id=cb27d10845f96ae4ed15e05ed4114fdb4e24b6d9-15415022-images-thumbs&n=13",
+    "Brusko": "https://avatars.mds.yandex.net/i?id=7a301ccf2ca176207c951b99f323083e4d344bb0-4558489-images-thumbs&n=13",
+    "Black Burn Табак": "https://avatars.mds.yandex.net/i?id=e9b2dd05e3806e3d318f5b8fca1cb96ac3259bba-16921284-images-thumbs&n=13",
+    "Табак для кальяна Дарксайд Шот": "https://avatars.mds.yandex.net/i?id=7b005579614a6a909c564d31512fd29563d4a75f-16113152-images-thumbs&n=13",
+    "Табак для кальяна Дарксайд Кор A": "https://avatars.mds.yandex.net/i?id=de39eac5f2945cb105ca4675a31ff121a8c01644-5368517-images-thumbs&n=13",
+    "Табак для кальяна Дарксайд Экспириенс": "https://avatars.mds.yandex.net/i?id=7c598d186f20c6fa702b59e9df5d7c4f24b8e06d-5888296-images-thumbs&n=13",
+    "Табаки Арабские в ассортименте": "https://avatars.mds.yandex.net/i?id=336625e87b06fa7eeed3eef1ac36477e47bd5fc1-4936799-images-thumbs&n=13",
+    "Seven Star Кальян": "https://images.deal.by/296999186_w700_h500_kalyan-seven-star.jpg",
+    "Кальян AMY": "https://cdn1.ozone.ru/s3/multimedia-k/c600/6014741804.jpg",
+    "Кальян маленький": "https://avatars.mds.yandex.net/i?id=75c6ff443e35adfa92d9c41ee828831595a6d0bb-10869598-images-thumbs&n=13",
+    "Кальян средний": "https://avatars.mds.yandex.net/i?id=cc254dd2227fdd83d3de48b2c94a18e3f30af0b1-5876069-images-thumbs&n=13",
+    "Чаша для кальяна": "https://avatars.mds.yandex.net/i?id=410928eb069168ca74fc27f6705bebd199398f9b-4255823-images-thumbs&n=13",
+    "Щипцы": "https://avatars.mds.yandex.net/i?id=88c9d2adf6a49fd54f138cbb0832b5c57781b670-10255460-images-thumbs&n=13",
+    "Уголь": "https://avatars.mds.yandex.net/i?id=c3e73101c0dda3a2de6a9c41faf33e8cbeb4c78a-4248470-images-thumbs&n=13",
+    "Трубки для курения": "https://avatars.mds.yandex.net/i?id=370b73ec5bd667498006d1e7b2accb6d9f270d2b-9882590-images-thumbs&n=13",
+    "Колбы": "https://avatars.mds.yandex.net/i?id=954bda229e4e5bda4f2d0acb613dd1bea442fb60-8365662-images-thumbs&n=13",
+    "Табаки для самокруток": "https://avatars.mds.yandex.net/i?id=65fb7ea09c7ef86c9935f6fb08ebb8b4_l-4886959-images-thumbs&n=13",
+    "Фильтры": "https://avatars.mds.yandex.net/i?id=b5f7dfd6143951f8a7d9ee2d33006080_l-5218109-images-thumbs&n=13",
+    "Машинка": "https://avatars.mds.yandex.net/i?id=acc46c11d5668aa71130bc69f61f77dad79c7ab1-4234533-images-thumbs&n=13",
+    "Гриндер малый": "https://avatars.mds.yandex.net/i?id=c2b0e3babf2208bb0064c80db70446c852fa2087-7552414-images-thumbs&n=13",
+    "Гриндер большой": "https://avatars.mds.yandex.net/i?id=c2b0e3babf2208bb0064c80db70446c852fa2087-7552414-images-thumbs&n=13",
+    "Fummo AQUA": "https://avatars.mds.yandex.net/i?id=fc1b51c62cd65be1d499010bc618f0bb_l-5870035-images-thumbs&n=13",
+    "Fummo AQUA HARD": "https://avatars.mds.yandex.net/i?id=0b3d2c77432cd863630bfcf8a969fb80_l-5236455-images-thumbs&n=13",
+    "Fummo AQUA ICE": "https://avatars.mds.yandex.net/i?id=57fa1a68eafd23f72dd377e0886e9e2c_l-3742206-images-thumbs&n=13",
+    "Fummo AQUA SOUR": "https://avatars.mds.yandex.net/i?id=fc1b51c62cd65be1d499010bc618f0bb_l-5870035-images-thumbs&n=13",
+    "Lost Mary Liq": "https://avatars.mds.yandex.net/i?id=387f06e0347c510debe543cd0c327e248d67d5f5-4436930-images-thumbs&n=13",
+    "Angry Vape 2": "https://tagil.cosmoshop.pro/upload/resize_cache/iblock/cb9/600_600_140cd750bba9870f18aada2478b24840a/ixtcpzvga27ygcthrs87q4gzsbv898h4.jpg",
+    "Angry Vape-2 Ultra": "https://static.insales-cdn.com/images/products/1/4652/971117100/песец_ультра.jpg",
+    "SKALA Salt-2": "https://avatars.mds.yandex.net/i?id=35e0adef648c3374b836e22753b78e0d63c4b744-5760374-images-thumbs&n=13",
+    "SKALA Salt-2 Ultra": "https://avatars.mds.yandex.net/i?id=6c0874c9523699ed5a4593dbab20f174c9dd5ab7-5133396-images-thumbs&n=13",
+    "Рик и Морти": "https://avatars.mds.yandex.net/i?id=64197c637befec46648e124488f00a6f_l-12714922-images-thumbs&n=13",
+    "Даблер": "https://avatars.mds.yandex.net/i?id=fcc27343db6ee0c9a49801d3a17ac51c5fa2275a-9214528-images-thumbs&n=13",
+    "Байкал": "https://avatars.mds.yandex.net/i?id=71b268ef5081c0f0f2e9399cd0b8b26932c9d889-3028142-images-thumbs&n=13",
+    "Вакка": "https://avatars.mds.yandex.net/i?id=46218c47ed491001d5a253faf47d7f01_l-5250168-images-thumbs&n=13",
+    "Тойс": "https://avatars.mds.yandex.net/i?id=932fe3a192e6d58b06fe5bc1b645b51def52bf85-5695151-images-thumbs&n=13",
+    "Грех самоубийца": "https://avatars.mds.yandex.net/i?id=89a78bcadebbf55a19c976cc714a54bc164eb43b-4261589-images-thumbs&n=13",
+    "Наркоз": "https://avatars.mds.yandex.net/i?id=915540435af884a9d490654a9859fec52bbcd6ad-4483957-images-thumbs&n=13",
+    "Чампан": "https://avatars.mds.yandex.net/i?id=863fb7d53569a274f916cdf2027ffcef9d5eff5e-9678500-images-thumbs&n=13",
+    "Бруско (жидкости)": "https://avatars.mds.yandex.net/i?id=9be9c068a242cd29f390580454919fe18804749f-11846045-images-thumbs&n=13",
+    "Монстер": "https://avatars.mds.yandex.net/i?id=336e3b80e59d483863da20f8ec9e489c5efb2bf6-16417692-images-thumbs&n=13",
+    "Дюал": "https://avatars.mds.yandex.net/i?id=be6007d84785e5a2e8e0f2bc945da98c3fd00a67-4297797-images-thumbs&n=13",
+    "Индивидуал": "https://avatars.mds.yandex.net/i?id=cc6f7571b88fefde9ad7d418d6ec95cd98a379eb-4054944-images-thumbs&n=13",
+    "Плонг 10": "https://avatars.mds.yandex.net/i?id=95076ef0df9835e79a938cc5e8bccc38_l-5234808-images-thumbs&n=13",
+    "Плонг 30": "https://shop.kalyancenter.com/image/cache/catalog/2021/1747617327_t_Жидкость-Plonq---Черничный-чизкейк-30мл-20мг-800x800.jpg",
+    "Соак": "https://севастопольскийрынок.рф/wp-content/uploads/2024/09/zhidkost-soak-l-temnyy-med-s-yagodami-30ml-2-800x800-1.jpg",
+    "Дичь": "https://avatars.mds.yandex.net/i?id=4027a08dc041a3f8102a13370e5179162aeb4314-5243680-images-thumbs&n=13",
+    "Гэнг": "https://avatars.mds.yandex.net/i?id=2a58bdca1997886808b7704f7f765cfa9dbfc432-4884390-images-thumbs&n=13",
+    "Жидкость без никотина Pell": "https://avatars.mds.yandex.net/i?id=0fbca7f70d0a7d501ef2fdb16febc9ed6e4df724-16312088-images-thumbs&n=13",
+    "INFLAVE BUBBLE": "https://avatars.mds.yandex.net/i?id=7835a56f5964c668b4a3584f20dc0b4a4f0b27f7-17020791-images-thumbs&n=13",
+    "INFLAVE BUBBLE Strong": "https://avatars.mds.yandex.net/i?id=5ccd4972b5794374b95508d05d09254f_l-6932444-images-thumbs&n=13",
+    "INFLAVE LOONA ELIXIR": "https://севастопольскийрынок.рф/wp-content/uploads/2025/07/zhidkost-loona-elixir-malinovyy-mohito-30ml-2-800x800-1.jpg",
+    "HUSKY IMPORT FAKE": "https://static.insales-cdn.com/images/products/1/786/1021043474/nv8d5zq4rsjepayeaqnhxipn1ts2ivcw.jpg",
+    "HUSKY SALT MALAYSIAN SERIES": "https://smoke-village.cdn.webasyst.cloud/wa-data/public/shop/products/91/65/6591/images/8003/8003.970.jpg",
+    "HUSKY SALT WHITE 3xICE": "https://static.insales-cdn.com/r/ReiqNFdAPSI/rs:fit:340:340:1/plain/images/products/1/4085/912814069/large_Husky-white-3x-ice-salt-30ml-buzz-20-hard-MM-zhidkost-dlya-pod-sistem.jpg@webp",
+    "HUSKY SALT double ICE": "https://tabak-market.ru/wa-data/public/shop/products/40/80/48040/images/27960/27960.0x460@2x.jpg",
+    "HUSKY SALT strong double ICE": "https://tabak-market.ru/wa-data/public/shop/products/40/80/48040/images/27960/27960.0x460@2x.jpg",
+    "HUSKY SALT strong WHITE 3xICE": "https://tabak-market.ru/wa-data/public/shop/products/40/80/48040/images/27960/27960.0x460@2x.jpg",
+    "HOTSPOT ACID": "https://avatars.mds.yandex.net/i?id=f5b87694e18788aaec47c4e92b628dc8_l-8453627-images-thumbs&n=13",
+    "HOTSPOT DOT": "https://avatars.mds.yandex.net/i?id=c1aafe14cc9affafcac2443195f8fde20ed8a5e2-5234939-images-thumbs&n=13",
+    "HOTSPOT FUEL MORPH": "https://avatars.mds.yandex.net/i?id=91865ca7703ef60fc625c87f07d022d804812b3e-5433531-images-thumbs&n=13",
+    "HOTSPOT FUEL UP": "https://avatars.mds.yandex.net/i?id=d5cdba0f860903335df052b5413683ee4a5b3f04-12491107-images-thumbs&n=13",
+    "HOTSPOT HANGANG": "https://bigsmokestore.ru/upload/iblock/87c/acdowzeio49uc8l3fpp4vxdo40vxlf4f.jpg",
+    "HOTSPOT ICE": "https://avatars.mds.yandex.net/i?id=2e00cac668462fa8949522da1c5e5360_l-8497946-images-thumbs&n=13",
+    "HOTSPOT SHOT": "https://avatars.mds.yandex.net/i?id=68a4b0dcb06b73c886f905969785d3a31160283a-8325401-images-thumbs&n=13",
+    "Podonki PODGON HARD": "https://севастопольскийрынок.рф/wp-content/uploads/2025/03/zhidkost-podonki-podgon-vinograd-myata-30ml-2-800x800-1.jpg"
+  });
+})();
+</script>
+
+
+<script>
+const chips = document.querySelectorAll('.chip');
+const cardsEl = document.getElementById('cards');
+const pageInfo = document.getElementById('pageInfo');
+const btnPrev = document.getElementById('prevPage');
+const btnNext = document.getElementById('nextPage');
+
+const PAGE_SIZE = 10;
+let currentCategory = 'all';
+let currentPage = 1;
+
+
+// ==== Генерация товаров из window.DESCRIPTIONS + window.CATEGORIES ====
+function parseDesc(raw){
+  if(!raw) return { price:'', flavors:'', details:'' };
+  const priceMatch = raw.match(/Цена\s*:?\s*([^\n\r]+)/i);
+  let price = priceMatch ? priceMatch[1].trim() : '';
+  if(!price){
+    const anyPrice = raw.match(/(\d[\d\s]*\s*₽|\d+\s*руб)/i);
+    if(anyPrice) price = anyPrice[1].trim();
+  }
+  const flavorsMatch = raw.match(/Вкусы\s*:?\s*([\s\S]+)/i);
+  let flavors = flavorsMatch ? flavorsMatch[1].trim() : '';
+  return { price, flavors, details: raw.trim() };
+}
+
+
+// Собираем единый массив продуктов
+function buildProducts(descs, cats, images){
+  const list = [];
+  const seen = new Set();
+  cats.forEach(cat=>{
+    (cat.items||[]).forEach(name=>{
+      const {price, flavors, details} = parseDesc(descs[name]||'');
+      const key = name + '@' + cat.title;
+      if(seen.has(key)) return;
+      seen.add(key);
+      list.push({
+        name,
+        category: cat.title,
+        price,
+        flavors,
+        details,
+        img: images && images[name] ? images[name] : '' // если картинки добавишь
+      });
+    });
+  });
+  return list;
+}
+
+// Берём данные из окна (ты их только что вставил выше)
+const products = buildProducts(
+  window.DESCRIPTIONS || {},
+  window.CATEGORIES  || [],
+  window.IMAGES      || {}
+);
+
+
+function render(){
+  const filtered = currentCategory==='all'?products:products.filter(p=>p.category===currentCategory);
+  const total = filtered.length;
+  const totalPages = Math.ceil(total/PAGE_SIZE) || 1;
+  if(currentPage>totalPages) currentPage=totalPages;
+  const start=(currentPage-1)*PAGE_SIZE;
+  const slice=filtered.slice(start,start+PAGE_SIZE);
+
+  cardsEl.innerHTML = slice.map(p=>`
+  <article class="card" data-name="${p.name}" data-category="${p.category}">
+    <figure class="thumb">${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : ''}</figure>
+    <div class="card-body">
+      <div class="meta"><span>${p.category}</span><span class="price">${p.price || '—'}</span></div>
+      <h3 class="card-title">${p.name}</h3>
+      <div class="actions">
+        <button class="btn small">Подробнее</button>
+        <button class="btn small gold">Купить</button>
+      </div>
+    </div>
+  </article>`).join('');
+
+
+
+  pageInfo.textContent = total ? `Стр. ${currentPage} из ${totalPages} • ${total} товаров` : 'Нет товаров';
+  btnPrev.disabled=currentPage<=1;
+  btnNext.disabled=currentPage>=totalPages;
+}
+
+chips.forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    chips.forEach(c=>c.classList.remove('active'));
+    ch.classList.add('active');
+    currentCategory=ch.dataset.filter;
+    currentPage=1;
+    render();
+  })
+})
+
+btnPrev.onclick=()=>{if(currentPage>1){currentPage--;render();}};
+btnNext.onclick=()=>{const totalPages=Math.ceil((currentCategory==='all'?products:products.filter(p=>p.category===currentCategory)).length/PAGE_SIZE)||1;if(currentPage<totalPages){currentPage++;render();}};
+
+// свайпы на телефоне
+let startX=0;
+cardsEl.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;},{passive:true});
+cardsEl.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-startX;
+  if(Math.abs(dx)>50){
+    if(dx<0) btnNext.click();
+    else btnPrev.click();
+  }
+},{passive:true});
+
+render();
+
+// ===== Модалка "Подробнее" =====
+const modal = document.getElementById('modal');
+const mTitle = document.getElementById('mTitle');
+const mCategory = document.getElementById('mCategory');
+const mPrice = document.getElementById('mPrice');
+const mFlavors = document.getElementById('mFlavors');
+const mClose = document.getElementById('mClose');
+
+function formatFlavors(text){
+  if(!text) return '<span class="section-sub">Вкусы не указаны.</span>';
+  // убираем "Вкусы:" если вдруг осталось
+  text = text.replace(/^Вкусы\s*:?\s*/i,'').trim();
+
+  // Список с тире в несколько строк (как у тебя у Plonq ROQY M 10000)
+  if(text.includes('\n- ')){
+    const items = text.split('\n')
+      .map(s=>s.replace(/^-+\s*/,'').trim())
+      .filter(Boolean);
+    return '<ul>' + items.map(i=>`<li>${i}</li>`).join('') + '</ul>';
+  }
+
+  // Обычный список через ; , или перевод строки
+  const items = text.split(/;|,|\n/).map(s=>s.trim()).filter(Boolean);
+  return '<ul>' + items.map(i=>`<li>${i}</li>`).join('') + '</ul>';
+}
+
+function openModal(p){
+  mTitle.textContent = p.name;
+  mCategory.textContent = p.category;
+  mPrice.textContent = p.price || 'Цена не указана';
+  // Показываем вкусы, если есть; иначе — полное описание
+  mFlavors.innerHTML = formatFlavors(p.flavors || p.details);
+  modal.classList.add('show');
+}
+
+mClose.onclick = () => modal.classList.remove('show');
+modal.addEventListener('click', (e) => { if(e.target === modal) modal.classList.remove('show'); });
+
+// Делегируем клик по кнопке "Подробнее" на контейнер карточек
+cardsEl.addEventListener('click', (e)=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  if(btn.textContent.trim().toLowerCase().startsWith('подробнее')){
+    const card = btn.closest('.card');
+    const name = card?.dataset?.name;
+
+    // Берём актуальный источник (категория/страница уже отфильтрованы)
+    const dataset = (currentCategory==='all' ? products : products.filter(p=>p.category===currentCategory));
+    const p = dataset.find(x=>x.name===name);
+    if(p) openModal(p);
+  }
+});
+</script>
+
+<script>
+// === ВКУСЫ + ФИКС ДВОЕНИЯ ===
+
+// Разбор вкусов из window.DESCRIPTIONS["Имя"] (ищем строку "Вкусы:")
+// === ВКУСЫ ===
+function parseFlavorsByName(name){
+  const raw = (window.DESCRIPTIONS?.[name] || "");
+  const m = raw.match(/Вкусы:\s*([\s\S]*)/i);
+  if(!m) return [];
+  let s = m[1].replace(/Цена:\s*.*$/i, "").trim();
+  const bullets = s.split(/\n-\s*/).map(t=>t.trim()).filter(Boolean);
+  let arr = bullets.length>1 ? bullets : s.split(/[;,•]\s*/);
+  arr = arr.map(t=>t.replace(/^[–-]\s*/, "").trim()).filter(Boolean);
+  return Array.from(new Set(arr)).slice(0, 60);
+}
+
+const modalEl    = document.getElementById('modal');
+const mTitleEl   = document.getElementById('mTitle');
+const mPriceEl   = document.getElementById('mPrice');
+const mFlavorsEl = document.getElementById('mFlavors');
+const mCloseBtn  = document.getElementById('mClose');
+if (mCloseBtn) mCloseBtn.onclick = () => modalEl.classList.remove('show');
+
+function showProductModal(name, price){
+  const flavors = parseFlavorsByName(name);
+  mTitleEl.textContent = name;
+  mPriceEl.textContent = price || '—';
+
+  if(flavors.length){
+    mFlavorsEl.innerHTML =
+      `<div class="section-sub" style="margin:6px 0">Выберите вкус:</div>
+       <div class="flavors">
+         ${flavors.map((f,i)=>`
+           <input type="radio" id="fl-${i}" name="flavor" value="${f}" ${i===0?'checked':''}>
+           <label for="fl-${i}">${f}</label>
+         `).join('')}
+       </div>
+       <button class="btn gold" id="mAdd">Добавить в корзину</button>`;
+  } else {
+    mFlavorsEl.innerHTML =
+      `<em class="section-sub">Вкусы не указаны</em>
+       <button class="btn gold" id="mAdd">Добавить в корзину</button>`;
+  }
+
+  modalEl.classList.add('show');
+
+  document.getElementById('mAdd').onclick = () => {
+    const picked = document.querySelector('input[name="flavor"]:checked');
+    const flavor = picked ? picked.value : '';
+    window.cart = window.cart || [];
+    cart.push({ title: name, price, flavor });
+    if (typeof updateCart === 'function') updateCart();
+    modalEl.classList.remove('show');
+  };
+}
+
+// ❶ ГЛАВНОЕ: перехват клика по «Купить» В КАПТИРУЮЩЕЙ ФАЗЕ,
+// чтобы остановить старые обработчики, которые сразу пихают товар в корзину.
+document.addEventListener('click', function(e){
+  const buyBtn = e.target.closest('.btn.gold');
+  if(!buyBtn) return;
+
+  const card = buyBtn.closest('.card');
+  if(!card) return;
+
+  const name  = card.querySelector('.card-title')?.textContent.trim();
+  const price = card.querySelector('.price')?.textContent.trim() || '—';
+  if(!name) return;
+
+  const hasFlavors = parseFlavorsByName(name).length > 0;
+
+  // ВАЖНО: полностью блокируем любые другие обработчики клика «Купить»
+  // (чтобы не было добавления без вкуса)
+  e.preventDefault();
+  e.stopPropagation();
+  if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+
+  if (hasFlavors) {
+    // Есть вкусы — сначала выбор, добавление произойдёт в showProductModal()
+    showProductModal(name, price);
+  } else {
+    // Вкусов нет — добавляем сразу
+    window.cart = window.cart || [];
+    cart.push({ title: name, price, flavor: '' });
+    if (typeof updateCart === 'function') updateCart();
+  }
+}, true); // <-- capture: true (перехватываем раньше остальных)
+
+// (Опционально) «Подробнее» тоже открывает модалку выбора вкуса
+document.addEventListener('click', function(e){
+  const btn = e.target.closest('.btn');
+  if(!btn) return;
+  if(!/подробнее/i.test(btn.textContent || '')) return;
+
+  const card = btn.closest('.card');
+  if(!card) return;
+
+  const name  = card.querySelector('.card-title')?.textContent.trim();
+  const price = card.querySelector('.price')?.textContent.trim() || '—';
+  if(!name) return;
+
+  e.preventDefault();
+  e.stopPropagation();
+  if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+
+  showProductModal(name, price);
+}, true);
+
+// ❷ КОРЗИНА: отображаем выбранный вкус
+// Найди у себя место, где ты рисуешь позиции корзины, и используй flavor.
+// Если у тебя есть функция openCart/updateCart — формируй строку так:
+window.renderCartLine = function(item, index){
+  const flavorStr = item.flavor ? ` — <i>${item.flavor}</i>` : '';
+  return `<p>
+    ${item.title} — ${item.price}${flavorStr}
+    <button onclick="removeFromCart(${index})"
+      style="margin-left:10px;color:red;background:none;border:none;cursor:pointer;">🗑️</button>
+  </p>`;
+};
+
+// Пример интеграции в updateCart():
+// cartList.innerHTML = cart.map(renderCartLine).join('');
+
+// ❸ ТЕЛЕГРАМ: добавляем вкус в payload
+// Найди место, где ты формируешь текст заказа для отправки в Телеграм,
+// и используй такую сборку (пример):
+window.buildOrderText = function(cart, meta = {}){
+  const lines = cart.map((i, idx) =>
+    `${idx+1}. ${i.title}${i.flavor ? ' — ' + i.flavor : ''} — ${i.price}`
+  );
+  const head  = meta.name || meta.phone ? `Имя: ${meta.name||'-'}\nТелефон: ${meta.phone||'-'}\n` : '';
+  const body  = lines.join('\n');
+  return `${head}${body}`;
+};
+
+// Если у тебя уже есть своя функция отправки — просто подставь buildOrderText(cart, {...})
+// вместо старого текста. Например:
+// const text = buildOrderText(cart, { name: customerName, phone: customerPhone });
+// sendToTelegram(text);
+
+</script>
+
+</body>
+</html>
